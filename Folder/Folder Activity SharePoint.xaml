@@ -1,0 +1,426 @@
+<Activity mc:Ignorable="sap sap2010" x:Class="Folder_Activity_2" this:Folder_Activity_2.in_MainFolderUrl="https://luxotticagroup.sharepoint.com/sites/FLF/Documenti%20condivisi/Forms/AllItems.aspx?id=%2Fsites%2FFLF%2FDocumenti%20condivisi%2FUipath%20Test%2FGBS%2F0022&amp;viewid=a7e911dc%2Df636%2D4a5b%2D9829%2D4255128fb9fe" this:Folder_Activity_2.Period="P5" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:this="clr-namespace:" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:umaf="clr-namespace:UiPath.MicrosoftOffice365.Activities.Files;assembly=UiPath.MicrosoftOffice365.Activities" xmlns:umafe="clr-namespace:UiPath.MicrosoftOffice365.Activities.Files.Enums;assembly=UiPath.MicrosoftOffice365.Activities" xmlns:umfm="clr-namespace:UiPath.MicrosoftOffice365.Files.Models;assembly=UiPath.MicrosoftOffice365" xmlns:usau="clr-namespace:UiPath.Shared.Activities.Utils;assembly=UiPath.MicrosoftOffice365.Activities" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <x:Members>
+    <x:Property Name="in_MainFolderUrl" Type="InArgument(x:String)" />
+    <x:Property Name="Period" Type="InArgument(x:String)" />
+    <x:Property Name="BreakTriggerScopeInArgument" Type="InArgument(x:String)" />
+  </x:Members>
+  <VisualBasic.Settings>
+    <x:Null />
+  </VisualBasic.Settings>
+  <sap:VirtualizedContainerService.HintSize>790,2740.6666666666665</sap:VirtualizedContainerService.HintSize>
+  <sap2010:WorkflowViewState.IdRef>Folder_Activity_2_1</sap2010:WorkflowViewState.IdRef>
+  <TextExpression.NamespacesForImplementation>
+    <sco:Collection x:TypeArguments="x:String">
+      <x:String>System.Activities</x:String>
+      <x:String>System.Activities.Statements</x:String>
+      <x:String>System.Activities.Expressions</x:String>
+      <x:String>System.Activities.Validation</x:String>
+      <x:String>System.Activities.XamlIntegration</x:String>
+      <x:String>Microsoft.VisualBasic</x:String>
+      <x:String>Microsoft.VisualBasic.Activities</x:String>
+      <x:String>System</x:String>
+      <x:String>System.Collections</x:String>
+      <x:String>System.Collections.Generic</x:String>
+      <x:String>System.Collections.ObjectModel</x:String>
+      <x:String>System.Data</x:String>
+      <x:String>System.Diagnostics</x:String>
+      <x:String>System.Drawing</x:String>
+      <x:String>System.IO</x:String>
+      <x:String>System.Linq</x:String>
+      <x:String>System.Net.Mail</x:String>
+      <x:String>System.Xml</x:String>
+      <x:String>System.Xml.Linq</x:String>
+      <x:String>UiPath.Core</x:String>
+      <x:String>UiPath.Core.Activities</x:String>
+      <x:String>System.Windows.Markup</x:String>
+      <x:String>GlobalVariablesNamespace</x:String>
+      <x:String>GlobalConstantsNamespace</x:String>
+      <x:String>UiPath.MicrosoftOffice365.Activities.Files.Enums</x:String>
+      <x:String>UiPath.MicrosoftOffice365.Files.Models</x:String>
+      <x:String>UiPath.Platform.ResourceHandling</x:String>
+      <x:String>UiPath.Shared.Activities.Utils</x:String>
+      <x:String>UiPath.MicrosoftOffice365.Enums</x:String>
+      <x:String>UiPath.MicrosoftOffice365.Activities.Files.Filters</x:String>
+      <x:String>UiPath.MicrosoftOffice365.Activities.Files</x:String>
+      <x:String>UiPath.Shared.Activities</x:String>
+      <x:String>UiPath.Shared.Activities.ConnectionService.Contracts</x:String>
+      <x:String>UiPath.MicrosoftOffice365.Activities.Contracts</x:String>
+      <x:String>UiPath.MicrosoftOffice365.Activities</x:String>
+      <x:String>System.Reflection</x:String>
+      <x:String>Microsoft.VisualBasic.CompilerServices</x:String>
+    </sco:Collection>
+  </TextExpression.NamespacesForImplementation>
+  <TextExpression.ReferencesForImplementation>
+    <sco:Collection x:TypeArguments="AssemblyReference">
+      <AssemblyReference>Microsoft.VisualBasic</AssemblyReference>
+      <AssemblyReference>mscorlib</AssemblyReference>
+      <AssemblyReference>System</AssemblyReference>
+      <AssemblyReference>System.Activities</AssemblyReference>
+      <AssemblyReference>System.Collections</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.TypeConverter</AssemblyReference>
+      <AssemblyReference>System.Core</AssemblyReference>
+      <AssemblyReference>System.Data</AssemblyReference>
+      <AssemblyReference>System.Data.Common</AssemblyReference>
+      <AssemblyReference>System.Data.DataSetExtensions</AssemblyReference>
+      <AssemblyReference>System.Drawing</AssemblyReference>
+      <AssemblyReference>System.Drawing.Common</AssemblyReference>
+      <AssemblyReference>System.Drawing.Primitives</AssemblyReference>
+      <AssemblyReference>System.Linq</AssemblyReference>
+      <AssemblyReference>System.Net.Mail</AssemblyReference>
+      <AssemblyReference>System.ObjectModel</AssemblyReference>
+      <AssemblyReference>System.Private.CoreLib</AssemblyReference>
+      <AssemblyReference>System.Xaml</AssemblyReference>
+      <AssemblyReference>System.Xml</AssemblyReference>
+      <AssemblyReference>System.Xml.Linq</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.UiAutomation.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Studio.Constants</AssemblyReference>
+      <AssemblyReference>UiPath.MicrosoftOffice365.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.MicrosoftOffice365</AssemblyReference>
+      <AssemblyReference>UiPath.Platform</AssemblyReference>
+      <AssemblyReference>UiPath.Excel.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Mail.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Testing.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.OCR.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationCore</AssemblyReference>
+      <AssemblyReference>System.Reflection.DispatchProxy</AssemblyReference>
+      <AssemblyReference>System.Reflection.TypeExtensions</AssemblyReference>
+      <AssemblyReference>System.Reflection.Metadata</AssemblyReference>
+      <AssemblyReference>UiPath.Workflow</AssemblyReference>
+      <AssemblyReference>System.Collections.NonGeneric</AssemblyReference>
+      <AssemblyReference>System.CodeDom</AssemblyReference>
+      <AssemblyReference>Microsoft.VisualBasic.Forms</AssemblyReference>
+      <AssemblyReference>Microsoft.VisualBasic.Core</AssemblyReference>
+      <AssemblyReference>NPOI</AssemblyReference>
+      <AssemblyReference>UiPath.Excel.Activities.Design</AssemblyReference>
+      <AssemblyReference>System.Memory.Data</AssemblyReference>
+      <AssemblyReference>System.Console</AssemblyReference>
+      <AssemblyReference>System.Configuration.ConfigurationManager</AssemblyReference>
+      <AssemblyReference>System.Security.Permissions</AssemblyReference>
+      <AssemblyReference>System.ComponentModel</AssemblyReference>
+      <AssemblyReference>System.Memory</AssemblyReference>
+      <AssemblyReference>System.Private.Uri</AssemblyReference>
+    </sco:Collection>
+  </TextExpression.ReferencesForImplementation>
+  <Sequence DisplayName="Folder_Activity_2" sap:VirtualizedContainerService.HintSize="800,2676" sap2010:WorkflowViewState.IdRef="Sequence_1">
+    <Sequence.Variables>
+      <Variable x:TypeArguments="umfm:O365DriveRemoteItem[]" Name="listYearsFolders" />
+      <Variable x:TypeArguments="x:Boolean" Name="BoolListPeriodFound" />
+      <Variable x:TypeArguments="umfm:O365DriveRemoteItem[]" Name="ListPeriodsFolders" />
+    </Sequence.Variables>
+    <sap:WorkflowViewStateService.ViewState>
+      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+      </scg:Dictionary>
+    </sap:WorkflowViewStateService.ViewState>
+    <umaf:GetFileListConnections BrowserItemFriendlyName="{x:Null}" BrowserItemId="{x:Null}" BrowserParentItemId="{x:Null}" BrowserSpecificUrl="{x:Null}" ConnectionAccountName="{x:Null}" ContinueOnError="{x:Null}" Filter="{x:Null}" ManualEntryDriveName="{x:Null}" ManualEntryItemFullPath="{x:Null}" ManualEntryItemId="{x:Null}" ManualEntryItemRelativePath="{x:Null}" ManualEntrySiteUrl="{x:Null}" SimpleSearch="{x:Null}" AuthScopesInvalid="False" ConnectionId="131e1e5f-1d37-4bfa-b4e6-cf3913f86d62" DisplayName="Get file or folder List" sap:VirtualizedContainerService.HintSize="738,153.33333333333334" sap2010:WorkflowViewState.IdRef="GetFileListConnections_4" IncludeSubfolders="False" ItemSelectionMode="ItemUrl" ManualEntryItemUrl="[in_MainFolderUrl]" MaxResults="200" Result="[listYearsFolders]" SearchMode="UseSimple" TrimDuplicates="False" UseConnectionService="True" WhatToReturn="[UiPath.MicrosoftOffice365.Enums.FindFilesAndFoldersResultType.Folders]">
+      <umaf:GetFileListConnections.BrowserDriveName>
+        <InArgument x:TypeArguments="x:String" />
+      </umaf:GetFileListConnections.BrowserDriveName>
+      <umaf:GetFileListConnections.BrowserSiteUrl>
+        <InArgument x:TypeArguments="x:String" />
+      </umaf:GetFileListConnections.BrowserSiteUrl>
+      <umaf:GetFileListConnections.ItemIdBackup>
+        <usau:BackupSlot x:TypeArguments="umafe:EDriveItemMode" StoredValue="ItemUrl">
+          <usau:BackupSlot.BackupValues>
+            <scg:List x:TypeArguments="x:Object" x:Key="Browse" Capacity="3">
+              <InArgument x:TypeArguments="x:String">01KFBD6CV6Y2GOVW7725BZO354PWSELRRZ</InArgument>
+              <InArgument x:TypeArguments="x:String">OneDrive</InArgument>
+              <InArgument x:TypeArguments="x:String">b!IXE1FkWLf0O3GD0CpV7PbDzcrXR44khFq6Ir8410vQu5z81Sn8SOQ7fcf-KjH9TM</InArgument>
+            </scg:List>
+          </usau:BackupSlot.BackupValues>
+        </usau:BackupSlot>
+      </umaf:GetFileListConnections.ItemIdBackup>
+    </umaf:GetFileListConnections>
+    <ui:ForEach x:TypeArguments="umfm:O365DriveRemoteItem" CurrentIndex="{x:Null}" sap2010:Annotation.AnnotationText="per ogni year folder presente nella lista devi fare la seguente azione " DisplayName="For Each" sap:VirtualizedContainerService.HintSize="738,2372" sap2010:WorkflowViewState.IdRef="ForEach`1_1" Values="[listYearsFolders]">
+      <ui:ForEach.Body>
+        <ActivityAction x:TypeArguments="umfm:O365DriveRemoteItem">
+          <ActivityAction.Argument>
+            <DelegateInArgument x:TypeArguments="umfm:O365DriveRemoteItem" Name="currentYearFolder" />
+          </ActivityAction.Argument>
+          <Sequence DisplayName="Body" sap:VirtualizedContainerService.HintSize="704,2152.6666666666665" sap2010:WorkflowViewState.IdRef="Sequence_2">
+            <sap:WorkflowViewStateService.ViewState>
+              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+              </scg:Dictionary>
+            </sap:WorkflowViewStateService.ViewState>
+            <If sap2010:Annotation.AnnotationText="Se il nome del Folder che stai analizzando è uguale a l'anno in cui siamo allora prendi l'URL e per ogni cartella all'interno (periodi): se il nome della cartella è il periodo uguale al periodo del file excel allora blocca il check. Se no crea il nome del Periodo. Ma se non trovi la cartella Anno corrente, allora crea la cartella anno corrente e fai il check come prima e se non trovi il periodo allora aggiungilo all'interno della cartella anno corrente " Condition="[currentYearFolder.name = Now.Year.ToString]" sap:VirtualizedContainerService.HintSize="662,2065.3333333333335" sap2010:WorkflowViewState.IdRef="If_1">
+              <sap:WorkflowViewStateService.ViewState>
+                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                  <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+                  <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                  <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                </scg:Dictionary>
+              </sap:WorkflowViewStateService.ViewState>
+              <If.Then>
+                <Sequence sap:VirtualizedContainerService.HintSize="628,1806" sap2010:WorkflowViewState.IdRef="Sequence_3">
+                  <sap:WorkflowViewStateService.ViewState>
+                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                      <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                    </scg:Dictionary>
+                  </sap:WorkflowViewStateService.ViewState>
+                  <umaf:GetFileListConnections BrowserItemFriendlyName="{x:Null}" BrowserItemId="{x:Null}" BrowserParentItemId="{x:Null}" ConnectionAccountName="{x:Null}" ContinueOnError="{x:Null}" Filter="{x:Null}" ManualEntryDriveName="{x:Null}" ManualEntryItemFullPath="{x:Null}" ManualEntryItemId="{x:Null}" ManualEntryItemRelativePath="{x:Null}" ManualEntrySiteUrl="{x:Null}" SimpleSearch="{x:Null}" sap2010:Annotation.AnnotationText="Prendi il folder con il nome anno corrente e vedi cosa ce dentro" AuthScopesInvalid="False" ConnectionId="131e1e5f-1d37-4bfa-b4e6-cf3913f86d62" DisplayName="Get file or folder List" sap:VirtualizedContainerService.HintSize="586,197.33333333333334" sap2010:WorkflowViewState.IdRef="GetFileListConnections_3" IncludeSubfolders="False" ItemSelectionMode="ItemUrl" ManualEntryItemUrl="[currentYearFolder.Url]" MaxResults="200" Result="[ListPeriodsFolders]" SearchMode="UseSimple" TrimDuplicates="False" UseConnectionService="True" WhatToReturn="[UiPath.MicrosoftOffice365.Enums.FindFilesAndFoldersResultType.Folders]">
+                    <umaf:GetFileListConnections.BrowserDriveName>
+                      <InArgument x:TypeArguments="x:String" />
+                    </umaf:GetFileListConnections.BrowserDriveName>
+                    <umaf:GetFileListConnections.BrowserSiteUrl>
+                      <InArgument x:TypeArguments="x:String" />
+                    </umaf:GetFileListConnections.BrowserSiteUrl>
+                    <umaf:GetFileListConnections.BrowserSpecificUrl>
+                      <InArgument x:TypeArguments="x:String" />
+                    </umaf:GetFileListConnections.BrowserSpecificUrl>
+                    <umaf:GetFileListConnections.ItemIdBackup>
+                      <usau:BackupSlot x:TypeArguments="umafe:EDriveItemMode" StoredValue="ItemUrl">
+                        <usau:BackupSlot.BackupValues>
+                          <scg:List x:TypeArguments="x:Object" x:Key="Browse" Capacity="3">
+                            <InArgument x:TypeArguments="x:String" />
+                            <InArgument x:TypeArguments="x:String" />
+                            <InArgument x:TypeArguments="x:String" />
+                          </scg:List>
+                          <scg:List x:TypeArguments="x:Object" x:Key="ItemId" Capacity="3">
+                            <x:Null />
+                            <x:Null />
+                            <x:Null />
+                          </scg:List>
+                          <scg:List x:TypeArguments="x:Object" x:Key="UseExisting" Capacity="1">
+                            <InArgument x:TypeArguments="umfm:O365DriveRemoteItem">[currentYearFolder.Url]</InArgument>
+                          </scg:List>
+                        </usau:BackupSlot.BackupValues>
+                      </usau:BackupSlot>
+                    </umaf:GetFileListConnections.ItemIdBackup>
+                    <sap:WorkflowViewStateService.ViewState>
+                      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                        <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+                      </scg:Dictionary>
+                    </sap:WorkflowViewStateService.ViewState>
+                  </umaf:GetFileListConnections>
+                  <Assign sap:VirtualizedContainerService.HintSize="586,84.66666666666667" sap2010:WorkflowViewState.IdRef="Assign_1">
+                    <Assign.To>
+                      <OutArgument x:TypeArguments="x:Boolean">[BoolListPeriodFound]</OutArgument>
+                    </Assign.To>
+                    <Assign.Value>
+                      <InArgument x:TypeArguments="x:Boolean">False</InArgument>
+                    </Assign.Value>
+                  </Assign>
+                  <ui:ForEach x:TypeArguments="umfm:O365DriveRemoteItem" CurrentIndex="{x:Null}" sap2010:Annotation.AnnotationText="Per ogni Cartella Periodo contabile presente fai delle IF" DisplayName="For Each" sap:VirtualizedContainerService.HintSize="586,1356.6666666666667" sap2010:WorkflowViewState.IdRef="ForEach`1_2" Values="[ListPeriodsFolders]">
+                    <ui:ForEach.Body>
+                      <ActivityAction x:TypeArguments="umfm:O365DriveRemoteItem">
+                        <ActivityAction.Argument>
+                          <DelegateInArgument x:TypeArguments="umfm:O365DriveRemoteItem" Name="CurrentPeriodFolder" />
+                        </ActivityAction.Argument>
+                        <Sequence DisplayName="Body" sap:VirtualizedContainerService.HintSize="552,1137.3333333333333" sap2010:WorkflowViewState.IdRef="Sequence_4">
+                          <sap:WorkflowViewStateService.ViewState>
+                            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                            </scg:Dictionary>
+                          </sap:WorkflowViewStateService.ViewState>
+                          <If sap2010:Annotation.AnnotationText="Se trovo subito la cartella con il periodo contabile allora finisci di fare la IF" Condition="[CurrentPeriodFolder.name = Period]" sap:VirtualizedContainerService.HintSize="510,451.3333333333333" sap2010:WorkflowViewState.IdRef="If_2">
+                            <sap:WorkflowViewStateService.ViewState>
+                              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+                              </scg:Dictionary>
+                            </sap:WorkflowViewStateService.ViewState>
+                            <If.Then>
+                              <Sequence sap:VirtualizedContainerService.HintSize="476,237.33333333333334" sap2010:WorkflowViewState.IdRef="Sequence_5">
+                                <sap:WorkflowViewStateService.ViewState>
+                                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                    <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                  </scg:Dictionary>
+                                </sap:WorkflowViewStateService.ViewState>
+                                <Assign sap:VirtualizedContainerService.HintSize="434,84.66666666666667" sap2010:WorkflowViewState.IdRef="Assign_2">
+                                  <Assign.To>
+                                    <OutArgument x:TypeArguments="x:Boolean">[BoolListPeriodFound]</OutArgument>
+                                  </Assign.To>
+                                  <Assign.Value>
+                                    <InArgument x:TypeArguments="x:Boolean">True</InArgument>
+                                  </Assign.Value>
+                                </Assign>
+                                <ui:Break sap:VirtualizedContainerService.HintSize="434,25.333333333333332" sap2010:WorkflowViewState.IdRef="Break_1" />
+                              </Sequence>
+                            </If.Then>
+                            <If.Else>
+                              <Sequence sap:VirtualizedContainerService.HintSize="300,80.66666666666667" sap2010:WorkflowViewState.IdRef="Sequence_7">
+                                <sap:WorkflowViewStateService.ViewState>
+                                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                    <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                  </scg:Dictionary>
+                                </sap:WorkflowViewStateService.ViewState>
+                              </Sequence>
+                            </If.Else>
+                          </If>
+                          <If sap2010:Annotation.AnnotationText="Se non trovi la cartella periodo contabile allora creala" Condition="[BoolListPeriodFound = False]" sap:VirtualizedContainerService.HintSize="510,558.6666666666666" sap2010:WorkflowViewState.IdRef="If_3">
+                            <sap:WorkflowViewStateService.ViewState>
+                              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                                <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+                              </scg:Dictionary>
+                            </sap:WorkflowViewStateService.ViewState>
+                            <If.Then>
+                              <Sequence sap:VirtualizedContainerService.HintSize="376,344.6666666666667" sap2010:WorkflowViewState.IdRef="Sequence_6">
+                                <sap:WorkflowViewStateService.ViewState>
+                                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                    <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                  </scg:Dictionary>
+                                </sap:WorkflowViewStateService.ViewState>
+                                <umaf:CreateFolderConnections BrowserItemFriendlyName="{x:Null}" BrowserItemId="{x:Null}" BrowserParentItemId="{x:Null}" ConnectionAccountName="{x:Null}" ContinueOnError="{x:Null}" ManualEntryDriveName="{x:Null}" ManualEntryItemFullPath="{x:Null}" ManualEntryItemId="{x:Null}" ManualEntryItemRelativePath="{x:Null}" ManualEntrySiteUrl="{x:Null}" Result="{x:Null}" AuthScopesInvalid="False" ConflictResolution="Fail" ConnectionId="131e1e5f-1d37-4bfa-b4e6-cf3913f86d62" DisplayName="Create Folder" sap:VirtualizedContainerService.HintSize="334,257.3333333333333" sap2010:WorkflowViewState.IdRef="CreateFolderConnections_1" ItemSelectionMode="ItemUrl" ManualEntryItemUrl="[currentYearFolder.Url]" NewFolderName="[Period]" UseConnectionService="True">
+                                  <umaf:CreateFolderConnections.BrowserDriveName>
+                                    <InArgument x:TypeArguments="x:String" />
+                                  </umaf:CreateFolderConnections.BrowserDriveName>
+                                  <umaf:CreateFolderConnections.BrowserSiteUrl>
+                                    <InArgument x:TypeArguments="x:String" />
+                                  </umaf:CreateFolderConnections.BrowserSiteUrl>
+                                  <umaf:CreateFolderConnections.ItemIdBackup>
+                                    <usau:BackupSlot x:TypeArguments="umafe:EDriveItemMode" StoredValue="ItemUrl">
+                                      <usau:BackupSlot.BackupValues>
+                                        <scg:List x:TypeArguments="x:Object" x:Key="Browse" Capacity="3">
+                                          <InArgument x:TypeArguments="x:String" />
+                                          <InArgument x:TypeArguments="x:String" />
+                                          <InArgument x:TypeArguments="x:String" />
+                                        </scg:List>
+                                      </usau:BackupSlot.BackupValues>
+                                    </usau:BackupSlot>
+                                  </umaf:CreateFolderConnections.ItemIdBackup>
+                                </umaf:CreateFolderConnections>
+                              </Sequence>
+                            </If.Then>
+                            <If.Else>
+                              <Sequence sap:VirtualizedContainerService.HintSize="300,80.66666666666667" sap2010:WorkflowViewState.IdRef="Sequence_8">
+                                <sap:WorkflowViewStateService.ViewState>
+                                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                    <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                  </scg:Dictionary>
+                                </sap:WorkflowViewStateService.ViewState>
+                              </Sequence>
+                            </If.Else>
+                          </If>
+                        </Sequence>
+                      </ActivityAction>
+                    </ui:ForEach.Body>
+                    <sap:WorkflowViewStateService.ViewState>
+                      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                        <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+                      </scg:Dictionary>
+                    </sap:WorkflowViewStateService.ViewState>
+                  </ui:ForEach>
+                </Sequence>
+              </If.Then>
+              <If.Else>
+                <Sequence sap2010:Annotation.AnnotationText="" sap:VirtualizedContainerService.HintSize="528.6666666666666,1160.6666666666667" sap2010:WorkflowViewState.IdRef="Sequence_9">
+                  <Sequence.Variables>
+                    <Variable x:TypeArguments="umfm:O365DriveRemoteItem" Name="YearFolderCreated" />
+                  </Sequence.Variables>
+                  <sap:WorkflowViewStateService.ViewState>
+                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                      <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                      <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+                    </scg:Dictionary>
+                  </sap:WorkflowViewStateService.ViewState>
+                  <ui:CommentOut DisplayName="Comment Out" sap:VirtualizedContainerService.HintSize="486.6666666666667,1073.3333333333333" sap2010:WorkflowViewState.IdRef="CommentOut_1">
+                    <ui:CommentOut.Body>
+                      <Sequence DisplayName="Ignored Activities" sap:VirtualizedContainerService.HintSize="450,993.3333333333334" sap2010:WorkflowViewState.IdRef="Sequence_10">
+                        <sap:WorkflowViewStateService.ViewState>
+                          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                            <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                          </scg:Dictionary>
+                        </sap:WorkflowViewStateService.ViewState>
+                        <umaf:CreateFolderConnections BrowserItemFriendlyName="{x:Null}" BrowserItemId="{x:Null}" BrowserParentItemId="{x:Null}" ConnectionAccountName="{x:Null}" ContinueOnError="{x:Null}" ManualEntryDriveName="{x:Null}" ManualEntryItemFullPath="{x:Null}" ManualEntryItemId="{x:Null}" ManualEntryItemRelativePath="{x:Null}" ManualEntrySiteUrl="{x:Null}" sap2010:Annotation.AnnotationText="Se non trovi una cartella con l'anno corrente allora creala&#xD;&#xA;" AuthScopesInvalid="False" ConflictResolution="Fail" ConnectionId="131e1e5f-1d37-4bfa-b4e6-cf3913f86d62" DisplayName="Create Folder" sap:VirtualizedContainerService.HintSize="388,317.3333333333333" sap2010:WorkflowViewState.IdRef="CreateFolderConnections_2" ItemSelectionMode="ItemUrl" ManualEntryItemUrl="[in_MainFolderUrl]" NewFolderName="[now.Year.Tostring]" Result="[YearFolderCreated]" UseConnectionService="True">
+                          <umaf:CreateFolderConnections.BrowserDriveName>
+                            <InArgument x:TypeArguments="x:String" />
+                          </umaf:CreateFolderConnections.BrowserDriveName>
+                          <umaf:CreateFolderConnections.BrowserSiteUrl>
+                            <InArgument x:TypeArguments="x:String" />
+                          </umaf:CreateFolderConnections.BrowserSiteUrl>
+                          <umaf:CreateFolderConnections.ItemIdBackup>
+                            <usau:BackupSlot x:TypeArguments="umafe:EDriveItemMode" StoredValue="ItemUrl">
+                              <usau:BackupSlot.BackupValues>
+                                <scg:List x:TypeArguments="x:Object" x:Key="Browse" Capacity="3">
+                                  <InArgument x:TypeArguments="x:String" />
+                                  <InArgument x:TypeArguments="x:String" />
+                                  <InArgument x:TypeArguments="x:String" />
+                                </scg:List>
+                              </usau:BackupSlot.BackupValues>
+                            </usau:BackupSlot>
+                          </umaf:CreateFolderConnections.ItemIdBackup>
+                          <sap:WorkflowViewStateService.ViewState>
+                            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                              <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+                            </scg:Dictionary>
+                          </sap:WorkflowViewStateService.ViewState>
+                        </umaf:CreateFolderConnections>
+                        <umaf:GetFileListConnections BrowserItemFriendlyName="{x:Null}" BrowserItemId="{x:Null}" BrowserParentItemId="{x:Null}" ConnectionAccountName="{x:Null}" ContinueOnError="{x:Null}" Filter="{x:Null}" ManualEntryDriveName="{x:Null}" ManualEntryItemFullPath="{x:Null}" ManualEntryItemId="{x:Null}" ManualEntryItemRelativePath="{x:Null}" ManualEntrySiteUrl="{x:Null}" SimpleSearch="{x:Null}" sap2010:Annotation.AnnotationText="Prenditi l'URL della cartella appena creata ed entra all'interno. Dovrebbe essere vuota " AuthScopesInvalid="False" ConnectionId="131e1e5f-1d37-4bfa-b4e6-cf3913f86d62" DisplayName="Get file or folder List" sap:VirtualizedContainerService.HintSize="388,197.33333333333334" sap2010:WorkflowViewState.IdRef="GetFileListConnections_5" IncludeSubfolders="False" ItemSelectionMode="ItemUrl" ManualEntryItemUrl="[YearFolderCreated.Url]" MaxResults="200" Result="[ListPeriodsFolders]" SearchMode="UseSimple" TrimDuplicates="False" UseConnectionService="True" WhatToReturn="[UiPath.MicrosoftOffice365.Enums.FindFilesAndFoldersResultType.Folders]">
+                          <umaf:GetFileListConnections.BrowserDriveName>
+                            <InArgument x:TypeArguments="x:String" />
+                          </umaf:GetFileListConnections.BrowserDriveName>
+                          <umaf:GetFileListConnections.BrowserSiteUrl>
+                            <InArgument x:TypeArguments="x:String" />
+                          </umaf:GetFileListConnections.BrowserSiteUrl>
+                          <umaf:GetFileListConnections.BrowserSpecificUrl>
+                            <InArgument x:TypeArguments="x:String" />
+                          </umaf:GetFileListConnections.BrowserSpecificUrl>
+                          <umaf:GetFileListConnections.ItemIdBackup>
+                            <usau:BackupSlot x:TypeArguments="umafe:EDriveItemMode" StoredValue="ItemUrl">
+                              <usau:BackupSlot.BackupValues>
+                                <scg:List x:TypeArguments="x:Object" x:Key="Browse" Capacity="3">
+                                  <InArgument x:TypeArguments="x:String" />
+                                  <InArgument x:TypeArguments="x:String" />
+                                  <InArgument x:TypeArguments="x:String" />
+                                </scg:List>
+                                <scg:List x:TypeArguments="x:Object" x:Key="ItemId" Capacity="3">
+                                  <x:Null />
+                                  <x:Null />
+                                  <x:Null />
+                                </scg:List>
+                                <scg:List x:TypeArguments="x:Object" x:Key="UseExisting" Capacity="1">
+                                  <InArgument x:TypeArguments="umfm:O365DriveRemoteItem">[currentYearFolder.Url]</InArgument>
+                                </scg:List>
+                              </usau:BackupSlot.BackupValues>
+                            </usau:BackupSlot>
+                          </umaf:GetFileListConnections.ItemIdBackup>
+                          <sap:WorkflowViewStateService.ViewState>
+                            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                              <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+                            </scg:Dictionary>
+                          </sap:WorkflowViewStateService.ViewState>
+                        </umaf:GetFileListConnections>
+                        <umaf:CreateFolderConnections BrowserItemFriendlyName="{x:Null}" BrowserItemId="{x:Null}" BrowserParentItemId="{x:Null}" ConnectionAccountName="{x:Null}" ContinueOnError="{x:Null}" ManualEntryDriveName="{x:Null}" ManualEntryItemFullPath="{x:Null}" ManualEntryItemId="{x:Null}" ManualEntryItemRelativePath="{x:Null}" ManualEntrySiteUrl="{x:Null}" Result="{x:Null}" sap2010:Annotation.AnnotationText="Crea la cartella periodo " AuthScopesInvalid="False" ConflictResolution="Fail" ConnectionId="131e1e5f-1d37-4bfa-b4e6-cf3913f86d62" DisplayName="Create Folder" sap:VirtualizedContainerService.HintSize="388,288" sap2010:WorkflowViewState.IdRef="CreateFolderConnections_4" ItemSelectionMode="ItemUrl" ManualEntryItemUrl="[currentYearFolder.Url]" NewFolderName="[Period]" UseConnectionService="True">
+                          <umaf:CreateFolderConnections.BrowserDriveName>
+                            <InArgument x:TypeArguments="x:String" />
+                          </umaf:CreateFolderConnections.BrowserDriveName>
+                          <umaf:CreateFolderConnections.BrowserSiteUrl>
+                            <InArgument x:TypeArguments="x:String" />
+                          </umaf:CreateFolderConnections.BrowserSiteUrl>
+                          <umaf:CreateFolderConnections.ItemIdBackup>
+                            <usau:BackupSlot x:TypeArguments="umafe:EDriveItemMode" StoredValue="ItemUrl">
+                              <usau:BackupSlot.BackupValues>
+                                <scg:List x:TypeArguments="x:Object" x:Key="Browse" Capacity="3">
+                                  <InArgument x:TypeArguments="x:String" />
+                                  <InArgument x:TypeArguments="x:String" />
+                                  <InArgument x:TypeArguments="x:String" />
+                                </scg:List>
+                              </usau:BackupSlot.BackupValues>
+                            </usau:BackupSlot>
+                          </umaf:CreateFolderConnections.ItemIdBackup>
+                          <sap:WorkflowViewStateService.ViewState>
+                            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                              <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+                            </scg:Dictionary>
+                          </sap:WorkflowViewStateService.ViewState>
+                        </umaf:CreateFolderConnections>
+                      </Sequence>
+                    </ui:CommentOut.Body>
+                  </ui:CommentOut>
+                </Sequence>
+              </If.Else>
+            </If>
+          </Sequence>
+        </ActivityAction>
+      </ui:ForEach.Body>
+      <sap:WorkflowViewStateService.ViewState>
+        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+          <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+        </scg:Dictionary>
+      </sap:WorkflowViewStateService.ViewState>
+    </ui:ForEach>
+  </Sequence>
+</Activity>

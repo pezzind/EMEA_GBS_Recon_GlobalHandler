@@ -1,0 +1,1019 @@
+<Activity mc:Ignorable="sap sap2010" x:Class="Excel_Pivot" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:sd="clr-namespace:System.Data;assembly=System.Data.Common" xmlns:ue="clr-namespace:UiPath.Excel;assembly=UiPath.Excel.Activities" xmlns:ueab="clr-namespace:UiPath.Excel.Activities.Business;assembly=UiPath.Excel.Activities" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <x:Members>
+    <x:Property Name="_AccountSAP" Type="InArgument(x:String)" />
+    <x:Property Name="_CompanycodeSAP" Type="InArgument(x:String)" />
+    <x:Property Name="_FolderDesktop" Type="InArgument(x:String)" />
+    <x:Property Name="_FolderSAP" Type="InArgument(x:String)" />
+  </x:Members>
+  <VisualBasic.Settings>
+    <x:Null />
+  </VisualBasic.Settings>
+  <sap:VirtualizedContainerService.HintSize>886,4015.3333333333335</sap:VirtualizedContainerService.HintSize>
+  <sap2010:WorkflowViewState.IdRef>Excel_Pivot_1</sap2010:WorkflowViewState.IdRef>
+  <TextExpression.NamespacesForImplementation>
+    <sco:Collection x:TypeArguments="x:String">
+      <x:String>System.Activities</x:String>
+      <x:String>System.Activities.Statements</x:String>
+      <x:String>System.Activities.Expressions</x:String>
+      <x:String>System.Activities.Validation</x:String>
+      <x:String>System.Activities.XamlIntegration</x:String>
+      <x:String>Microsoft.VisualBasic</x:String>
+      <x:String>Microsoft.VisualBasic.Activities</x:String>
+      <x:String>System</x:String>
+      <x:String>System.Collections</x:String>
+      <x:String>System.Collections.Generic</x:String>
+      <x:String>System.Collections.ObjectModel</x:String>
+      <x:String>System.Data</x:String>
+      <x:String>System.Diagnostics</x:String>
+      <x:String>System.Drawing</x:String>
+      <x:String>System.IO</x:String>
+      <x:String>System.Linq</x:String>
+      <x:String>System.Net.Mail</x:String>
+      <x:String>System.Xml</x:String>
+      <x:String>System.Xml.Linq</x:String>
+      <x:String>UiPath.Core</x:String>
+      <x:String>UiPath.Core.Activities</x:String>
+      <x:String>System.Windows.Markup</x:String>
+      <x:String>GlobalVariablesNamespace</x:String>
+      <x:String>GlobalConstantsNamespace</x:String>
+      <x:String>System.ComponentModel</x:String>
+      <x:String>System.Runtime.Serialization</x:String>
+      <x:String>System.Xml.Serialization</x:String>
+      <x:String>UiPath.Excel</x:String>
+      <x:String>UiPath.Excel.Model</x:String>
+      <x:String>UiPath.Excel.Activities.Business</x:String>
+      <x:String>UiPath.Shared.Activities</x:String>
+      <x:String>System.Reflection</x:String>
+      <x:String>UiPath.Excel.Activities</x:String>
+      <x:String>UiPath.UIAutomationNext.Enums</x:String>
+      <x:String>UiPath.UIAutomationCore.Contracts</x:String>
+      <x:String>UiPath.UIAutomationNext.Activities</x:String>
+      <x:String>UiPath.Platform.ObjectLibrary</x:String>
+      <x:String>UiPath.Shared.Activities.Utils</x:String>
+      <x:String>UiPath.MicrosoftOffice365.Activities.Files.Enums</x:String>
+      <x:String>UiPath.MicrosoftOffice365.Files.Models</x:String>
+      <x:String>UiPath.Platform.ResourceHandling</x:String>
+      <x:String>UiPath.MicrosoftOffice365.Activities.Excel.Enums</x:String>
+      <x:String>UiPath.MicrosoftOffice365.Activities.Excel</x:String>
+      <x:String>UiPath.Shared.Activities.ConnectionService.Contracts</x:String>
+      <x:String>UiPath.MicrosoftOffice365.Activities.Contracts</x:String>
+      <x:String>UiPath.MicrosoftOffice365.Activities</x:String>
+      <x:String>Microsoft.Graph</x:String>
+      <x:String>BalaReva.EasyExcel.WorkBook</x:String>
+      <x:String>BalaReva.EasyExcel.Base</x:String>
+      <x:String>BalaReva.EasyExcel.Charts</x:String>
+      <x:String>BalaReva.Excel.Sheets</x:String>
+      <x:String>BalaReva.Excel.Base</x:String>
+      <x:String>Microsoft.VisualBasic.CompilerServices</x:String>
+      <x:String>UiPath.Excel.Activities.Business.Filter</x:String>
+    </sco:Collection>
+  </TextExpression.NamespacesForImplementation>
+  <TextExpression.ReferencesForImplementation>
+    <sco:Collection x:TypeArguments="AssemblyReference">
+      <AssemblyReference>Microsoft.VisualBasic</AssemblyReference>
+      <AssemblyReference>mscorlib</AssemblyReference>
+      <AssemblyReference>System</AssemblyReference>
+      <AssemblyReference>System.Activities</AssemblyReference>
+      <AssemblyReference>System.Collections</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.TypeConverter</AssemblyReference>
+      <AssemblyReference>System.Core</AssemblyReference>
+      <AssemblyReference>System.Data</AssemblyReference>
+      <AssemblyReference>System.Data.Common</AssemblyReference>
+      <AssemblyReference>System.Data.DataSetExtensions</AssemblyReference>
+      <AssemblyReference>System.Drawing</AssemblyReference>
+      <AssemblyReference>System.Drawing.Common</AssemblyReference>
+      <AssemblyReference>System.Drawing.Primitives</AssemblyReference>
+      <AssemblyReference>System.Linq</AssemblyReference>
+      <AssemblyReference>System.Net.Mail</AssemblyReference>
+      <AssemblyReference>System.ObjectModel</AssemblyReference>
+      <AssemblyReference>System.Private.CoreLib</AssemblyReference>
+      <AssemblyReference>System.Xaml</AssemblyReference>
+      <AssemblyReference>System.Xml</AssemblyReference>
+      <AssemblyReference>System.Xml.Linq</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.UiAutomation.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Studio.Constants</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.EventBasedAsync</AssemblyReference>
+      <AssemblyReference>PresentationFramework</AssemblyReference>
+      <AssemblyReference>WindowsBase</AssemblyReference>
+      <AssemblyReference>Microsoft.Win32.Primitives</AssemblyReference>
+      <AssemblyReference>System.ComponentModel</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.Primitives</AssemblyReference>
+      <AssemblyReference>System.Private.ServiceModel</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization.Formatters</AssemblyReference>
+      <AssemblyReference>System.Private.DataContractSerialization</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization.Primitives</AssemblyReference>
+      <AssemblyReference>System.Private.Xml</AssemblyReference>
+      <AssemblyReference>UiPath.Excel.Activities.Design</AssemblyReference>
+      <AssemblyReference>UiPath.Excel.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Excel</AssemblyReference>
+      <AssemblyReference>UiPath.Mail.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.MicrosoftOffice365.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Testing.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.OCR.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationCore</AssemblyReference>
+      <AssemblyReference>System.Reflection.DispatchProxy</AssemblyReference>
+      <AssemblyReference>System.Reflection.TypeExtensions</AssemblyReference>
+      <AssemblyReference>System.Reflection.Metadata</AssemblyReference>
+      <AssemblyReference>UiPath.Workflow</AssemblyReference>
+      <AssemblyReference>NPOI</AssemblyReference>
+      <AssemblyReference>System.Memory.Data</AssemblyReference>
+      <AssemblyReference>System.Console</AssemblyReference>
+      <AssemblyReference>System.Configuration.ConfigurationManager</AssemblyReference>
+      <AssemblyReference>System.Security.Permissions</AssemblyReference>
+      <AssemblyReference>System.Memory</AssemblyReference>
+      <AssemblyReference>System.Private.Uri</AssemblyReference>
+      <AssemblyReference>System.Data.SqlClient</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationNext</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationNext.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Platform</AssemblyReference>
+      <AssemblyReference>UiPath.MicrosoftOffice365</AssemblyReference>
+      <AssemblyReference>netstandard</AssemblyReference>
+      <AssemblyReference>Microsoft.Graph</AssemblyReference>
+      <AssemblyReference>Microsoft.Graph.Core</AssemblyReference>
+      <AssemblyReference>BalaReva.EasyExcel</AssemblyReference>
+      <AssemblyReference>BalaReva.Excel</AssemblyReference>
+      <AssemblyReference>Microsoft.VisualBasic.Forms</AssemblyReference>
+      <AssemblyReference>Microsoft.VisualBasic.Core</AssemblyReference>
+    </sco:Collection>
+  </TextExpression.ReferencesForImplementation>
+  <Sequence DisplayName="Excel_Pivot" sap:VirtualizedContainerService.HintSize="896,3950.6666666666665" sap2010:WorkflowViewState.IdRef="Sequence_1">
+    <Sequence.Variables>
+      <Variable x:TypeArguments="sd:DataTable" Name="ExcelSAPextract" />
+    </Sequence.Variables>
+    <sap:WorkflowViewStateService.ViewState>
+      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+      </scg:Dictionary>
+    </sap:WorkflowViewStateService.ViewState>
+    <ui:ReadRange Range="{x:Null}" AddHeaders="True" DataTable="[ExcelSAPextract]" DisplayName="Read Range File Company code" sap:VirtualizedContainerService.HintSize="834,88" sap2010:WorkflowViewState.IdRef="ReadRange_1" SheetName="Sheet1" WorkbookPath="[_FolderDesktop+&quot;\&quot;+_AccountSAP+&quot;_&quot;+ _CompanycodeSAP+&quot;.XLSX&quot;]">
+      <sap:WorkflowViewStateService.ViewState>
+        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+          <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+          <x:Boolean x:Key="IsPinned">False</x:Boolean>
+        </scg:Dictionary>
+      </sap:WorkflowViewStateService.ViewState>
+    </ui:ReadRange>
+    <If Condition="[excelsapextract.Columns.Contains(&quot;GBS Notes&quot;)]" DisplayName="If Column GBS notes exist nothing if not insert column" sap:VirtualizedContainerService.HintSize="834,54" sap2010:WorkflowViewState.IdRef="If_3">
+      <sap:WorkflowViewStateService.ViewState>
+        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+          <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+          <x:Boolean x:Key="IsPinned">False</x:Boolean>
+        </scg:Dictionary>
+      </sap:WorkflowViewStateService.ViewState>
+      <If.Then>
+        <Sequence sap:VirtualizedContainerService.HintSize="300,81.33333333333333" sap2010:WorkflowViewState.IdRef="Sequence_19">
+          <sap:WorkflowViewStateService.ViewState>
+            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+            </scg:Dictionary>
+          </sap:WorkflowViewStateService.ViewState>
+        </Sequence>
+      </If.Then>
+      <If.Else>
+        <Sequence sap:VirtualizedContainerService.HintSize="376,278.6666666666667" sap2010:WorkflowViewState.IdRef="Sequence_18">
+          <sap:WorkflowViewStateService.ViewState>
+            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+            </scg:Dictionary>
+          </sap:WorkflowViewStateService.ViewState>
+          <ui:AddDataColumn x:TypeArguments="x:Object" AllowDBNull="{x:Null}" AutoIncrement="{x:Null}" Column="{x:Null}" DefaultValue="{x:Null}" MaxLength="{x:Null}" Unique="{x:Null}" ColumnName="GBS Notes" DataTable="[ExcelSAPextract]" DisplayName="Add Data Column" sap:VirtualizedContainerService.HintSize="334,191.33333333333334" sap2010:WorkflowViewState.IdRef="AddDataColumn`1_1" />
+        </Sequence>
+      </If.Else>
+    </If>
+    <If Condition="[excelsapextract.Columns.Contains(&quot;Status&quot;)]" DisplayName="If Column Status exist nothing if not insert column" sap:VirtualizedContainerService.HintSize="834,54" sap2010:WorkflowViewState.IdRef="If_4">
+      <sap:WorkflowViewStateService.ViewState>
+        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+          <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+          <x:Boolean x:Key="IsPinned">False</x:Boolean>
+        </scg:Dictionary>
+      </sap:WorkflowViewStateService.ViewState>
+      <If.Then>
+        <Sequence sap:VirtualizedContainerService.HintSize="300,81.33333333333333" sap2010:WorkflowViewState.IdRef="Sequence_22">
+          <sap:WorkflowViewStateService.ViewState>
+            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+            </scg:Dictionary>
+          </sap:WorkflowViewStateService.ViewState>
+        </Sequence>
+      </If.Then>
+      <If.Else>
+        <Sequence sap:VirtualizedContainerService.HintSize="376,278.6666666666667" sap2010:WorkflowViewState.IdRef="Sequence_21">
+          <sap:WorkflowViewStateService.ViewState>
+            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+            </scg:Dictionary>
+          </sap:WorkflowViewStateService.ViewState>
+          <ui:AddDataColumn x:TypeArguments="x:Object" AllowDBNull="{x:Null}" AutoIncrement="{x:Null}" Column="{x:Null}" DefaultValue="{x:Null}" MaxLength="{x:Null}" Unique="{x:Null}" ColumnName="Status" DataTable="[ExcelSAPextract]" DisplayName="Add Data Column" sap:VirtualizedContainerService.HintSize="334,191.33333333333334" sap2010:WorkflowViewState.IdRef="AddDataColumn`1_2" />
+        </Sequence>
+      </If.Else>
+    </If>
+    <ui:WriteRange StartingCell="{x:Null}" AddHeaders="True" DataTable="[ExcelSAPextract]" DisplayName="Write Range Workbook" sap:VirtualizedContainerService.HintSize="834,54" sap2010:WorkflowViewState.IdRef="WriteRange_1" SheetName="Sheet1" WorkbookPath="[_FolderDesktop+&quot;\&quot;+_AccountSAP+&quot;_&quot;+ _CompanycodeSAP+&quot;.XLSX&quot;]">
+      <sap:WorkflowViewStateService.ViewState>
+        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+          <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+          <x:Boolean x:Key="IsPinned">False</x:Boolean>
+        </scg:Dictionary>
+      </sap:WorkflowViewStateService.ViewState>
+    </ui:WriteRange>
+    <ueab:ExcelProcessScopeX DisplayAlerts="{x:Null}" ExistingProcessAction="{x:Null}" FileConflictResolution="{x:Null}" LaunchMethod="{x:Null}" LaunchTimeout="{x:Null}" MacroSettings="{x:Null}" ProcessMode="{x:Null}" DisplayName="Excel Process File company code SAP" sap:VirtualizedContainerService.HintSize="834,1994" sap2010:WorkflowViewState.IdRef="ExcelProcessScopeX_4" ShowExcelWindow="False">
+      <ueab:ExcelProcessScopeX.Body>
+        <ActivityAction x:TypeArguments="ui:IExcelProcess">
+          <ActivityAction.Argument>
+            <DelegateInArgument x:TypeArguments="ui:IExcelProcess" Name="ExcelProcessScopeTag" />
+          </ActivityAction.Argument>
+          <Sequence DisplayName="Do" sap:VirtualizedContainerService.HintSize="800,1906.6666666666667" sap2010:WorkflowViewState.IdRef="Sequence_23">
+            <sap:WorkflowViewStateService.ViewState>
+              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+              </scg:Dictionary>
+            </sap:WorkflowViewStateService.ViewState>
+            <ueab:ExcelApplicationCard Password="{x:Null}" ReadFormatting="{x:Null}" CreateNewFile="False" DisplayName="Use Excel File" sap:VirtualizedContainerService.HintSize="738,1796" sap2010:WorkflowViewState.IdRef="ExcelApplicationCard_4" ResizeWindow="None" WorkbookPath="[_FolderDesktop+&quot;\&quot;+_AccountSAP+&quot;_&quot;+ _CompanycodeSAP+&quot;.XLSX&quot;]">
+              <ueab:ExcelApplicationCard.Body>
+                <ActivityAction x:TypeArguments="ue:IWorkbookQuickHandle">
+                  <ActivityAction.Argument>
+                    <DelegateInArgument x:TypeArguments="ue:IWorkbookQuickHandle" Name="ExcelExtractedfromSAP" />
+                  </ActivityAction.Argument>
+                  <Sequence sap:VirtualizedContainerService.HintSize="704,1515.3333333333333" sap2010:WorkflowViewState.IdRef="Sequence_40">
+                    <sap:WorkflowViewStateService.ViewState>
+                      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                      </scg:Dictionary>
+                    </sap:WorkflowViewStateService.ViewState>
+                    <Sequence DisplayName="Do" sap:VirtualizedContainerService.HintSize="642,1404.6666666666667" sap2010:WorkflowViewState.IdRef="Sequence_38">
+                      <sap:WorkflowViewStateService.ViewState>
+                        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                          <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                        </scg:Dictionary>
+                      </sap:WorkflowViewStateService.ViewState>
+                      <ueab:RenameSheetX DisplayName="Rename Sheet ZFI_FBL3N" From="[ExcelExtractedfromSAP.sheet(&quot;Sheet1&quot;)]" sap:VirtualizedContainerService.HintSize="580,141.33333333333334" sap2010:WorkflowViewState.IdRef="RenameSheetX_4" To="ZFI_FBL3N">
+                        <sap:WorkflowViewStateService.ViewState>
+                          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                            <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                            <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                          </scg:Dictionary>
+                        </sap:WorkflowViewStateService.ViewState>
+                      </ueab:RenameSheetX>
+                      <Switch x:TypeArguments="x:String" DisplayName="Switch category: General, Vendor, PO" Expression="[_CategorySAP]" sap:VirtualizedContainerService.HintSize="580,190" sap2010:WorkflowViewState.IdRef="Switch`1_3">
+                        <sap:WorkflowViewStateService.ViewState>
+                          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                            <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                            <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                          </scg:Dictionary>
+                        </sap:WorkflowViewStateService.ViewState>
+                        <Sequence x:Key="General" sap:VirtualizedContainerService.HintSize="450,234.66666666666666" sap2010:WorkflowViewState.IdRef="Sequence_30">
+                          <sap:WorkflowViewStateService.ViewState>
+                            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                              <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                            </scg:Dictionary>
+                          </sap:WorkflowViewStateService.ViewState>
+                          <ueab:InsertSheetX DisplayName="Insert Sheet Pivot1" sap:VirtualizedContainerService.HintSize="388,54" sap2010:WorkflowViewState.IdRef="InsertSheetX_6" Name="Pivot1" Workbook="[ExcelExtractedfromSAP]">
+                            <sap:WorkflowViewStateService.ViewState>
+                              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                                <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                              </scg:Dictionary>
+                            </sap:WorkflowViewStateService.ViewState>
+                          </ueab:InsertSheetX>
+                          <ueab:CreatePivotTableXv2 DestinationRange="[ExcelExtractedfromSAP.sheet(&quot;Pivot1&quot;)]" sap:VirtualizedContainerService.HintSize="388,54" sap2010:WorkflowViewState.IdRef="CreatePivotTableXv2_6" LayoutRowType="Tabular" Range="[ExcelExtractedfromSAP.sheet(&quot;ZFI_FBL3N&quot;)]" TableName="Pivot1" ValuesMode="Columns">
+                            <ueab:CreatePivotTableXv2.Body>
+                              <ActivityAction>
+                                <Sequence DisplayName="Do" sap2010:WorkflowViewState.IdRef="Sequence_29">
+                                  <sap:WorkflowViewStateService.ViewState>
+                                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                      <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                    </scg:Dictionary>
+                                  </sap:WorkflowViewStateService.ViewState>
+                                  <ueab:PivotTableFieldX DisplayName="Pivot Field" FieldName="GBS Notes" Function="Sum" sap:VirtualizedContainerService.HintSize="382,86" sap2010:WorkflowViewState.IdRef="PivotTableFieldX_19" Type="Row" />
+                                  <ueab:PivotTableFieldX DisplayName="Pivot Field" FieldName="Status" Function="Sum" sap:VirtualizedContainerService.HintSize="382,86" sap2010:WorkflowViewState.IdRef="PivotTableFieldX_20" Type="Row" />
+                                  <ueab:PivotTableFieldX DisplayName="Pivot Field" FieldName="Amount in local currency" Function="Sum" sap:VirtualizedContainerService.HintSize="382,86" sap2010:WorkflowViewState.IdRef="PivotTableFieldX_21" Type="Value" />
+                                </Sequence>
+                              </ActivityAction>
+                            </ueab:CreatePivotTableXv2.Body>
+                            <sap:WorkflowViewStateService.ViewState>
+                              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                                <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                              </scg:Dictionary>
+                            </sap:WorkflowViewStateService.ViewState>
+                          </ueab:CreatePivotTableXv2>
+                        </Sequence>
+                        <Sequence x:Key="Vendor" sap:VirtualizedContainerService.HintSize="450,84.66666666666667" sap2010:WorkflowViewState.IdRef="Sequence_33">
+                          <sap:WorkflowViewStateService.ViewState>
+                            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                              <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                              <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                            </scg:Dictionary>
+                          </sap:WorkflowViewStateService.ViewState>
+                          <ueab:InsertSheetX DisplayName="Insert Sheet Pivot1" sap:VirtualizedContainerService.HintSize="388,53.333333333333336" sap2010:WorkflowViewState.IdRef="InsertSheetX_7" Name="Pivot1" Workbook="[ExcelExtractedfromSAP]">
+                            <sap:WorkflowViewStateService.ViewState>
+                              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                                <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                              </scg:Dictionary>
+                            </sap:WorkflowViewStateService.ViewState>
+                          </ueab:InsertSheetX>
+                          <ueab:InsertSheetX DisplayName="Insert Sheet Pivot2" sap:VirtualizedContainerService.HintSize="388,53.333333333333336" sap2010:WorkflowViewState.IdRef="InsertSheetX_8" Name="Pivot2" Workbook="[ExcelExtractedfromSAP]">
+                            <sap:WorkflowViewStateService.ViewState>
+                              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                                <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                              </scg:Dictionary>
+                            </sap:WorkflowViewStateService.ViewState>
+                          </ueab:InsertSheetX>
+                          <ueab:CreatePivotTableXv2 DestinationRange="[ExcelExtractedfromSAP.sheet(&quot;Pivot1&quot;)]" DisplayName="Create Pivot1" sap:VirtualizedContainerService.HintSize="388,53.333333333333336" sap2010:WorkflowViewState.IdRef="CreatePivotTableXv2_7" LayoutRowType="Tabular" Range="[ExcelExtractedfromSAP.sheet(&quot;ZFI_FBL3N&quot;)]" TableName="Pivot1" ValuesMode="Rows">
+                            <ueab:CreatePivotTableXv2.Body>
+                              <ActivityAction>
+                                <Sequence DisplayName="Do" sap2010:WorkflowViewState.IdRef="Sequence_31">
+                                  <sap:WorkflowViewStateService.ViewState>
+                                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                      <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                    </scg:Dictionary>
+                                  </sap:WorkflowViewStateService.ViewState>
+                                  <ueab:PivotTableFieldX DisplayName="Pivot Field" FieldName="GBS Notes" Function="Sum" sap:VirtualizedContainerService.HintSize="382,86" sap2010:WorkflowViewState.IdRef="PivotTableFieldX_22" Type="Row" />
+                                  <ueab:PivotTableFieldX DisplayName="Pivot Field" FieldName="Status" Function="Sum" sap:VirtualizedContainerService.HintSize="382,86" sap2010:WorkflowViewState.IdRef="PivotTableFieldX_23" Type="Row" />
+                                  <ueab:PivotTableFieldX DisplayName="Pivot Field" FieldName="Amount in local currency" Function="Sum" sap:VirtualizedContainerService.HintSize="382,86" sap2010:WorkflowViewState.IdRef="PivotTableFieldX_24" Type="Value" />
+                                </Sequence>
+                              </ActivityAction>
+                            </ueab:CreatePivotTableXv2.Body>
+                            <sap:WorkflowViewStateService.ViewState>
+                              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                                <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                              </scg:Dictionary>
+                            </sap:WorkflowViewStateService.ViewState>
+                          </ueab:CreatePivotTableXv2>
+                          <ueab:CreatePivotTableXv2 DestinationRange="[ExcelExtractedfromSAP.sheet(&quot;Pivot2&quot;)]" DisplayName="Create Pivot2" sap:VirtualizedContainerService.HintSize="388,53.333333333333336" sap2010:WorkflowViewState.IdRef="CreatePivotTableXv2_8" LayoutRowType="Tabular" Range="[ExcelExtractedfromSAP.sheet(&quot;ZFI_FBL3N&quot;)]" TableName="Pivot2" ValuesMode="Rows">
+                            <ueab:CreatePivotTableXv2.Body>
+                              <ActivityAction>
+                                <Sequence DisplayName="Do" sap2010:WorkflowViewState.IdRef="Sequence_32">
+                                  <sap:WorkflowViewStateService.ViewState>
+                                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                      <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                    </scg:Dictionary>
+                                  </sap:WorkflowViewStateService.ViewState>
+                                  <ueab:PivotTableFieldX DisplayName="Pivot Field" FieldName="Vendor" Function="Sum" sap:VirtualizedContainerService.HintSize="382,86.66666666666667" sap2010:WorkflowViewState.IdRef="PivotTableFieldX_25" Type="Row" />
+                                  <ueab:PivotTableFieldX DisplayName="Pivot Field" FieldName="Company Name" Function="Sum" sap:VirtualizedContainerService.HintSize="382,86.66666666666667" sap2010:WorkflowViewState.IdRef="PivotTableFieldX_26" Type="Row" />
+                                  <ueab:PivotTableFieldX DisplayName="Pivot Field" FieldName="GBS Notes" Function="Sum" sap:VirtualizedContainerService.HintSize="382,86.66666666666667" sap2010:WorkflowViewState.IdRef="PivotTableFieldX_27" Type="Row" />
+                                  <ueab:PivotTableFieldX DisplayName="Pivot Field" FieldName="Amount in local currency" Function="Sum" sap:VirtualizedContainerService.HintSize="382,86.66666666666667" sap2010:WorkflowViewState.IdRef="PivotTableFieldX_28" Type="Value" />
+                                </Sequence>
+                              </ActivityAction>
+                            </ueab:CreatePivotTableXv2.Body>
+                            <sap:WorkflowViewStateService.ViewState>
+                              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                                <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                              </scg:Dictionary>
+                            </sap:WorkflowViewStateService.ViewState>
+                          </ueab:CreatePivotTableXv2>
+                        </Sequence>
+                        <Sequence x:Key="PO" sap:VirtualizedContainerService.HintSize="450,422.6666666666667" sap2010:WorkflowViewState.IdRef="Sequence_36">
+                          <sap:WorkflowViewStateService.ViewState>
+                            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                              <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                            </scg:Dictionary>
+                          </sap:WorkflowViewStateService.ViewState>
+                          <ueab:InsertSheetX DisplayName="Insert Sheet Pivot1" sap:VirtualizedContainerService.HintSize="388,54" sap2010:WorkflowViewState.IdRef="InsertSheetX_9" Name="Pivot1" Workbook="[ExcelExtractedfromSAP]">
+                            <sap:WorkflowViewStateService.ViewState>
+                              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                                <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                              </scg:Dictionary>
+                            </sap:WorkflowViewStateService.ViewState>
+                          </ueab:InsertSheetX>
+                          <ueab:InsertSheetX DisplayName="Insert Sheet Pivot2" sap:VirtualizedContainerService.HintSize="388,54" sap2010:WorkflowViewState.IdRef="InsertSheetX_10" Name="Pivot2" Workbook="[ExcelExtractedfromSAP]">
+                            <sap:WorkflowViewStateService.ViewState>
+                              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                                <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                              </scg:Dictionary>
+                            </sap:WorkflowViewStateService.ViewState>
+                          </ueab:InsertSheetX>
+                          <ueab:CreatePivotTableXv2 DestinationRange="[ExcelExtractedfromSAP.sheet(&quot;Pivot1&quot;)]" DisplayName="Create Pivot1" sap:VirtualizedContainerService.HintSize="388,54" sap2010:WorkflowViewState.IdRef="CreatePivotTableXv2_9" LayoutRowType="Tabular" Range="[ExcelExtractedfromSAP.sheet(&quot;ZFI_FBL3N&quot;)]" TableName="Pivot1" ValuesMode="Columns">
+                            <ueab:CreatePivotTableXv2.Body>
+                              <ActivityAction>
+                                <Sequence DisplayName="Do" sap2010:WorkflowViewState.IdRef="Sequence_34">
+                                  <sap:WorkflowViewStateService.ViewState>
+                                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                      <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                    </scg:Dictionary>
+                                  </sap:WorkflowViewStateService.ViewState>
+                                  <ueab:PivotTableFieldX DisplayName="Pivot Field" FieldName="GBS Notes" Function="Sum" sap:VirtualizedContainerService.HintSize="382,86.66666666666667" sap2010:WorkflowViewState.IdRef="PivotTableFieldX_29" Type="Row" />
+                                  <ueab:PivotTableFieldX DisplayName="Pivot Field" FieldName="Status" Function="Sum" sap:VirtualizedContainerService.HintSize="382,86.66666666666667" sap2010:WorkflowViewState.IdRef="PivotTableFieldX_30" Type="Row" />
+                                  <ueab:PivotTableFieldX DisplayName="Pivot Field" FieldName="Amount in local currency" Function="Sum" sap:VirtualizedContainerService.HintSize="382,86.66666666666667" sap2010:WorkflowViewState.IdRef="PivotTableFieldX_31" Type="Value" />
+                                </Sequence>
+                              </ActivityAction>
+                            </ueab:CreatePivotTableXv2.Body>
+                            <sap:WorkflowViewStateService.ViewState>
+                              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                                <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                              </scg:Dictionary>
+                            </sap:WorkflowViewStateService.ViewState>
+                          </ueab:CreatePivotTableXv2>
+                          <ueab:CreatePivotTableXv2 DestinationRange="[ExcelExtractedfromSAP.sheet(&quot;Pivot2&quot;)]" DisplayName="Create Pivot2" sap:VirtualizedContainerService.HintSize="388,54" sap2010:WorkflowViewState.IdRef="CreatePivotTableXv2_10" LayoutRowType="Tabular" Range="[ExcelExtractedfromSAP.sheet(&quot;ZFI_FBL3N&quot;)]" TableName="Pivot2" ValuesMode="Columns">
+                            <ueab:CreatePivotTableXv2.Body>
+                              <ActivityAction>
+                                <Sequence DisplayName="Do" sap2010:WorkflowViewState.IdRef="Sequence_35">
+                                  <sap:WorkflowViewStateService.ViewState>
+                                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                      <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                    </scg:Dictionary>
+                                  </sap:WorkflowViewStateService.ViewState>
+                                  <ueab:PivotTableFieldX DisplayName="Pivot Field" FieldName="Vendor" Function="Sum" sap:VirtualizedContainerService.HintSize="382,86.66666666666667" sap2010:WorkflowViewState.IdRef="PivotTableFieldX_32" Type="Row" />
+                                  <ueab:PivotTableFieldX DisplayName="Pivot Field" FieldName="Company Name" Function="Sum" sap:VirtualizedContainerService.HintSize="382,86.66666666666667" sap2010:WorkflowViewState.IdRef="PivotTableFieldX_33" Type="Row" />
+                                  <ueab:PivotTableFieldX DisplayName="Pivot Field" FieldName="Purchasing Document" Function="Sum" sap:VirtualizedContainerService.HintSize="382,86.66666666666667" sap2010:WorkflowViewState.IdRef="PivotTableFieldX_34" Type="Row" />
+                                  <ueab:PivotTableFieldX DisplayName="Pivot Field" FieldName="GBS Notes" Function="Sum" sap:VirtualizedContainerService.HintSize="382,86.66666666666667" sap2010:WorkflowViewState.IdRef="PivotTableFieldX_35" Type="Row" />
+                                  <ueab:PivotTableFieldX DisplayName="Pivot Field" FieldName="Amount in local currency" Function="Sum" sap:VirtualizedContainerService.HintSize="382,86.66666666666667" sap2010:WorkflowViewState.IdRef="PivotTableFieldX_36" Type="Value" />
+                                </Sequence>
+                              </ActivityAction>
+                            </ueab:CreatePivotTableXv2.Body>
+                            <sap:WorkflowViewStateService.ViewState>
+                              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                                <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                              </scg:Dictionary>
+                            </sap:WorkflowViewStateService.ViewState>
+                          </ueab:CreatePivotTableXv2>
+                        </Sequence>
+                      </Switch>
+                      <ueab:ExcelProcessScopeX DisplayAlerts="{x:Null}" ExistingProcessAction="{x:Null}" LaunchMethod="{x:Null}" LaunchTimeout="{x:Null}" MacroSettings="{x:Null}" ProcessMode="{x:Null}" DisplayName="Excel Process Scope Tempalte Recon" FileConflictResolution="CloseWithoutSaving" sap:VirtualizedContainerService.HintSize="580,788.6666666666666" sap2010:WorkflowViewState.IdRef="ExcelProcessScopeX_3" ShowExcelWindow="False">
+                        <ueab:ExcelProcessScopeX.Body>
+                          <ActivityAction x:TypeArguments="ui:IExcelProcess">
+                            <ActivityAction.Argument>
+                              <DelegateInArgument x:TypeArguments="ui:IExcelProcess" Name="ExcelProcessScopeTag" />
+                            </ActivityAction.Argument>
+                            <Sequence DisplayName="Do" sap:VirtualizedContainerService.HintSize="546,701.3333333333334" sap2010:WorkflowViewState.IdRef="Sequence_37">
+                              <sap:WorkflowViewStateService.ViewState>
+                                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                  <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                </scg:Dictionary>
+                              </sap:WorkflowViewStateService.ViewState>
+                              <ueab:ExcelApplicationCard Password="{x:Null}" ReadFormatting="{x:Null}" CreateNewFile="False" DisplayName="Use Excel File Template Recon" sap:VirtualizedContainerService.HintSize="484,590.6666666666666" sap2010:WorkflowViewState.IdRef="ExcelApplicationCard_3" ResizeWindow="None" WorkbookPath="\\Luxfsp01\gbsemea_subsidiaries\RPA\EMEA\02. RECON\Database\Template Recon.xlsx">
+                                <ueab:ExcelApplicationCard.Body>
+                                  <ActivityAction x:TypeArguments="ue:IWorkbookQuickHandle">
+                                    <ActivityAction.Argument>
+                                      <DelegateInArgument x:TypeArguments="ue:IWorkbookQuickHandle" Name="ExcelTemplateRecon" />
+                                    </ActivityAction.Argument>
+                                    <Sequence DisplayName="Do" sap:VirtualizedContainerService.HintSize="450,310" sap2010:WorkflowViewState.IdRef="Sequence_24">
+                                      <Sequence.Variables>
+                                        <Variable x:TypeArguments="sd:DataTable" Name="DTRECON" />
+                                      </Sequence.Variables>
+                                      <sap:WorkflowViewStateService.ViewState>
+                                        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                          <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                        </scg:Dictionary>
+                                      </sap:WorkflowViewStateService.ViewState>
+                                      <ui:ExcelCopySheet sap2010:Annotation.AnnotationText="The Activity copies the specified sheet to the file specified in the DestinationFile property, in the sheet defined in the DestinationSheetName property. This action can be performed in the same file." DestinationFilePath="[_FolderDesktop+&quot;\&quot;+_AccountSAP+&quot;_&quot;+ _CompanycodeSAP+&quot;.XLSX&quot;]" DestinationSheetName="RECON" DisplayName="Copy Sheet RECON da RECON template a file company" sap:VirtualizedContainerService.HintSize="388,199.33333333333334" sap2010:WorkflowViewState.IdRef="ExcelCopySheet_2" SheetName="RECON">
+                                        <sap:WorkflowViewStateService.ViewState>
+                                          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                            <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+                                            <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                                            <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                                          </scg:Dictionary>
+                                        </sap:WorkflowViewStateService.ViewState>
+                                      </ui:ExcelCopySheet>
+                                    </Sequence>
+                                  </ActivityAction>
+                                </ueab:ExcelApplicationCard.Body>
+                              </ueab:ExcelApplicationCard>
+                            </Sequence>
+                          </ActivityAction>
+                        </ueab:ExcelProcessScopeX.Body>
+                      </ueab:ExcelProcessScopeX>
+                      <ui:CommentOut DisplayName="Comment Out" sap:VirtualizedContainerService.HintSize="580,54" sap2010:WorkflowViewState.IdRef="CommentOut_2">
+                        <ui:CommentOut.Body>
+                          <Sequence DisplayName="Ignored Activities" sap:VirtualizedContainerService.HintSize="450,822.6666666666666" sap2010:WorkflowViewState.IdRef="Sequence_41">
+                            <sap:WorkflowViewStateService.ViewState>
+                              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                              </scg:Dictionary>
+                            </sap:WorkflowViewStateService.ViewState>
+                            <ueab:WriteCellX Cell="[ExcelExtractedfromSAP.Sheet(&quot;RECON&quot;).Cell(&quot;D2&quot;)]" DisplayName="Write Cell Company Code" sap:VirtualizedContainerService.HintSize="388,54" sap2010:WorkflowViewState.IdRef="WriteCellX_9" Value="[_CompanycodeSAP]">
+                              <sap:WorkflowViewStateService.ViewState>
+                                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                  <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                                  <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                                </scg:Dictionary>
+                              </sap:WorkflowViewStateService.ViewState>
+                            </ueab:WriteCellX>
+                            <ueab:WriteCellX Cell="[ExcelExtractedfromSAP.Sheet(&quot;RECON&quot;).Cell(&quot;B2&quot;)]" DisplayName="Write Cell Company Name" sap:VirtualizedContainerService.HintSize="388,54" sap2010:WorkflowViewState.IdRef="WriteCellX_10" Value="[_CompanyNameSAP]">
+                              <sap:WorkflowViewStateService.ViewState>
+                                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                  <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                                  <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                                </scg:Dictionary>
+                              </sap:WorkflowViewStateService.ViewState>
+                            </ueab:WriteCellX>
+                            <ueab:WriteCellX Cell="[ExcelExtractedfromSAP.Sheet(&quot;RECON&quot;).Cell(&quot;D3&quot;)]" DisplayName="Write Cell Account " sap:VirtualizedContainerService.HintSize="388,54" sap2010:WorkflowViewState.IdRef="WriteCellX_11" Value="[_AccountSAP]">
+                              <sap:WorkflowViewStateService.ViewState>
+                                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                  <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                                  <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                                </scg:Dictionary>
+                              </sap:WorkflowViewStateService.ViewState>
+                            </ueab:WriteCellX>
+                            <ueab:WriteCellX Cell="[ExcelExtractedfromSAP.Sheet(&quot;RECON&quot;).Cell(&quot;B3&quot;)]" DisplayName="Write Cell Account Description" sap:VirtualizedContainerService.HintSize="388,54" sap2010:WorkflowViewState.IdRef="WriteCellX_12" Value="[_AccountDescriptionSAP]">
+                              <sap:WorkflowViewStateService.ViewState>
+                                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                  <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                                  <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                                </scg:Dictionary>
+                              </sap:WorkflowViewStateService.ViewState>
+                            </ueab:WriteCellX>
+                            <ueab:WriteCellX Cell="[ExcelExtractedfromSAP.Sheet(&quot;RECON&quot;).Cell(&quot;B6&quot;)]" DisplayName="Write Cell Currency" sap:VirtualizedContainerService.HintSize="388,54" sap2010:WorkflowViewState.IdRef="WriteCellX_13" Value="[_CurrencySAP]">
+                              <sap:WorkflowViewStateService.ViewState>
+                                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                  <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                                  <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                                </scg:Dictionary>
+                              </sap:WorkflowViewStateService.ViewState>
+                            </ueab:WriteCellX>
+                            <ueab:WriteCellX Cell="[ExcelExtractedfromSAP.Sheet(&quot;RECON&quot;).Cell(&quot;D6&quot;)]" DisplayName="Write Cell GlBalance" sap:VirtualizedContainerService.HintSize="388,54" sap2010:WorkflowViewState.IdRef="WriteCellX_14" Value="[_GLBalanceSAP]">
+                              <sap:WorkflowViewStateService.ViewState>
+                                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                  <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                                  <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                                </scg:Dictionary>
+                              </sap:WorkflowViewStateService.ViewState>
+                            </ueab:WriteCellX>
+                            <ueab:WriteCellX Cell="[ExcelExtractedfromSAP.Sheet(&quot;RECON&quot;).Cell(&quot;B6&quot;)]" DisplayName="Write Cell currency" sap:VirtualizedContainerService.HintSize="388,54" sap2010:WorkflowViewState.IdRef="WriteCellX_15" Value="[_CurrencySAP]">
+                              <sap:WorkflowViewStateService.ViewState>
+                                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                  <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                                  <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                                </scg:Dictionary>
+                              </sap:WorkflowViewStateService.ViewState>
+                            </ueab:WriteCellX>
+                            <ueab:WriteCellX Cell="[ExcelExtractedfromSAP.Sheet(&quot;RECON&quot;).Cell(&quot;D7&quot;)]" DisplayName="Write Cell Approver" sap:VirtualizedContainerService.HintSize="388,54" sap2010:WorkflowViewState.IdRef="WriteCellX_16" Value="[_ApproverSAP]">
+                              <sap:WorkflowViewStateService.ViewState>
+                                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                  <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                                  <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                                </scg:Dictionary>
+                              </sap:WorkflowViewStateService.ViewState>
+                            </ueab:WriteCellX>
+                          </Sequence>
+                        </ui:CommentOut.Body>
+                        <sap:WorkflowViewStateService.ViewState>
+                          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                            <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                            <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                          </scg:Dictionary>
+                        </sap:WorkflowViewStateService.ViewState>
+                      </ui:CommentOut>
+                    </Sequence>
+                  </Sequence>
+                </ActivityAction>
+              </ueab:ExcelApplicationCard.Body>
+            </ueab:ExcelApplicationCard>
+          </Sequence>
+        </ActivityAction>
+      </ueab:ExcelProcessScopeX.Body>
+    </ueab:ExcelProcessScopeX>
+    <ui:CommentOut DisplayName="Comment Out" sap:VirtualizedContainerService.HintSize="834,54" sap2010:WorkflowViewState.IdRef="CommentOut_1">
+      <ui:CommentOut.Body>
+        <Sequence DisplayName="Ignored Activities" sap:VirtualizedContainerService.HintSize="834,2934" sap2010:WorkflowViewState.IdRef="Sequence_20">
+          <sap:WorkflowViewStateService.ViewState>
+            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+            </scg:Dictionary>
+          </sap:WorkflowViewStateService.ViewState>
+          <ueab:ExcelProcessScopeX DisplayAlerts="{x:Null}" ExistingProcessAction="{x:Null}" FileConflictResolution="{x:Null}" LaunchMethod="{x:Null}" LaunchTimeout="{x:Null}" MacroSettings="{x:Null}" ProcessMode="{x:Null}" DisplayName="Excel Process Scope File Excel Company" sap:VirtualizedContainerService.HintSize="772,2823.3333333333335" sap2010:WorkflowViewState.IdRef="ExcelProcessScopeX_1" ShowExcelWindow="False">
+            <ueab:ExcelProcessScopeX.Body>
+              <ActivityAction x:TypeArguments="ui:IExcelProcess">
+                <ActivityAction.Argument>
+                  <DelegateInArgument x:TypeArguments="ui:IExcelProcess" Name="ExcelProcessScopeTag" />
+                </ActivityAction.Argument>
+                <Sequence DisplayName="Do" sap:VirtualizedContainerService.HintSize="738,2736" sap2010:WorkflowViewState.IdRef="Sequence_7">
+                  <sap:WorkflowViewStateService.ViewState>
+                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                      <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                    </scg:Dictionary>
+                  </sap:WorkflowViewStateService.ViewState>
+                  <ueab:ExcelApplicationCard Password="{x:Null}" ReadFormatting="{x:Null}" CreateNewFile="False" DisplayName="Use Excel File Company estratto da SAP" sap:VirtualizedContainerService.HintSize="676,2625.3333333333335" sap2010:WorkflowViewState.IdRef="ExcelApplicationCard_1" ResizeWindow="None" TemplatePath="\\agd-fsp01\GBS\P2P - Procure to Pay\ServiceLine_AP\AP FILIALI\SSC\0022_BELGIO\RECON\2024\P04\M147100019_0022.XLSX" WorkbookPath="[_FolderDesktop+&quot;\&quot;+_AccountSAP+&quot;_&quot;+ _CompanycodeSAP+&quot;.XLSX&quot;]">
+                    <ueab:ExcelApplicationCard.Body>
+                      <ActivityAction x:TypeArguments="ue:IWorkbookQuickHandle">
+                        <ActivityAction.Argument>
+                          <DelegateInArgument x:TypeArguments="ue:IWorkbookQuickHandle" Name="ExcelExtractedfromSAP" />
+                        </ActivityAction.Argument>
+                        <Sequence DisplayName="Do" sap:VirtualizedContainerService.HintSize="642,2344.6666666666665" sap2010:WorkflowViewState.IdRef="Sequence_2">
+                          <sap:WorkflowViewStateService.ViewState>
+                            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                            </scg:Dictionary>
+                          </sap:WorkflowViewStateService.ViewState>
+                          <ueab:ReadRangeX DisplayName="Read Range" sap:VirtualizedContainerService.HintSize="580,54" sap2010:WorkflowViewState.IdRef="ReadRangeX_1" Range="[ExcelExtractedfromSAP.sheet(&quot;Sheet1&quot;)]" SaveTo="[ExcelSAPextract]">
+                            <sap:WorkflowViewStateService.ViewState>
+                              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                                <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                              </scg:Dictionary>
+                            </sap:WorkflowViewStateService.ViewState>
+                          </ueab:ReadRangeX>
+                          <If Condition="[excelsapextract.Columns.Contains(&quot;GBS Notes&quot;)]" DisplayName="If Column GBS notes exist nothing if not insert column" sap:VirtualizedContainerService.HintSize="580,54" sap2010:WorkflowViewState.IdRef="If_1">
+                            <sap:WorkflowViewStateService.ViewState>
+                              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                                <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                              </scg:Dictionary>
+                            </sap:WorkflowViewStateService.ViewState>
+                            <If.Then>
+                              <Sequence sap:VirtualizedContainerService.HintSize="300,81.33333333333333" sap2010:WorkflowViewState.IdRef="Sequence_3">
+                                <sap:WorkflowViewStateService.ViewState>
+                                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                    <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                  </scg:Dictionary>
+                                </sap:WorkflowViewStateService.ViewState>
+                              </Sequence>
+                            </If.Then>
+                            <If.Else>
+                              <Sequence sap:VirtualizedContainerService.HintSize="481.3333333333333,302" sap2010:WorkflowViewState.IdRef="Sequence_4">
+                                <sap:WorkflowViewStateService.ViewState>
+                                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                    <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                  </scg:Dictionary>
+                                </sap:WorkflowViewStateService.ViewState>
+                                <ueab:InsertColumnX ColumnFormat="{x:Null}" DisplayName="Insert Column GBS Notes" HasHeaders="True" sap:VirtualizedContainerService.HintSize="439.3333333333333,214.66666666666666" sap2010:WorkflowViewState.IdRef="InsertColumnX_1" NewColumnName="GBS Notes" Range="[ExcelExtractedfromSAP.Sheet(&quot;Sheet1&quot;)]" RelativeColumnName="User Name" RelativePosition="After">
+                                  <sap:WorkflowViewStateService.ViewState>
+                                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                      <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                      <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                                    </scg:Dictionary>
+                                  </sap:WorkflowViewStateService.ViewState>
+                                </ueab:InsertColumnX>
+                              </Sequence>
+                            </If.Else>
+                          </If>
+                          <If Condition="[excelsapextract.Columns.Contains(&quot;Status&quot;)]" DisplayName="If Column Status exist nothing if not insert column" sap:VirtualizedContainerService.HintSize="580,54" sap2010:WorkflowViewState.IdRef="If_2">
+                            <sap:WorkflowViewStateService.ViewState>
+                              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                                <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                              </scg:Dictionary>
+                            </sap:WorkflowViewStateService.ViewState>
+                            <If.Then>
+                              <Sequence sap:VirtualizedContainerService.HintSize="300,81.33333333333333" sap2010:WorkflowViewState.IdRef="Sequence_5">
+                                <sap:WorkflowViewStateService.ViewState>
+                                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                    <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                  </scg:Dictionary>
+                                </sap:WorkflowViewStateService.ViewState>
+                              </Sequence>
+                            </If.Then>
+                            <If.Else>
+                              <Sequence sap:VirtualizedContainerService.HintSize="481.3333333333333,302" sap2010:WorkflowViewState.IdRef="Sequence_6">
+                                <sap:WorkflowViewStateService.ViewState>
+                                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                    <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                  </scg:Dictionary>
+                                </sap:WorkflowViewStateService.ViewState>
+                                <ueab:InsertColumnX ColumnFormat="{x:Null}" DisplayName="Insert Column Status" HasHeaders="True" sap:VirtualizedContainerService.HintSize="439.3333333333333,214.66666666666666" sap2010:WorkflowViewState.IdRef="InsertColumnX_2" NewColumnName="Status" Range="[ExcelExtractedfromSAP.Sheet(&quot;Sheet1&quot;)]" RelativeColumnName="GBS Notes" RelativePosition="After">
+                                  <sap:WorkflowViewStateService.ViewState>
+                                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                      <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                      <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                                    </scg:Dictionary>
+                                  </sap:WorkflowViewStateService.ViewState>
+                                </ueab:InsertColumnX>
+                              </Sequence>
+                            </If.Else>
+                          </If>
+                          <ueab:RenameSheetX DisplayName="Rename Sheet ZFI_FBL3N" From="[ExcelExtractedfromSAP.sheet(&quot;Sheet1&quot;)]" sap:VirtualizedContainerService.HintSize="580,141.33333333333334" sap2010:WorkflowViewState.IdRef="RenameSheetX_3" To="ZFI_FBL3N">
+                            <sap:WorkflowViewStateService.ViewState>
+                              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                              </scg:Dictionary>
+                            </sap:WorkflowViewStateService.ViewState>
+                          </ueab:RenameSheetX>
+                          <Switch x:TypeArguments="x:String" DisplayName="Switch category: General, Vendor, PO" Expression="[_CategorySAP]" sap:VirtualizedContainerService.HintSize="580,190" sap2010:WorkflowViewState.IdRef="Switch`1_2">
+                            <sap:WorkflowViewStateService.ViewState>
+                              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                              </scg:Dictionary>
+                            </sap:WorkflowViewStateService.ViewState>
+                            <Sequence x:Key="General" sap:VirtualizedContainerService.HintSize="450,246.66666666666666" sap2010:WorkflowViewState.IdRef="Sequence_10">
+                              <sap:WorkflowViewStateService.ViewState>
+                                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                  <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                  <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                                </scg:Dictionary>
+                              </sap:WorkflowViewStateService.ViewState>
+                              <ueab:InsertSheetX DisplayName="Insert Sheet Pivot1" sap:VirtualizedContainerService.HintSize="388,54" sap2010:WorkflowViewState.IdRef="InsertSheetX_1" Name="Pivot1" Workbook="[ExcelExtractedfromSAP]">
+                                <sap:WorkflowViewStateService.ViewState>
+                                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                    <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                                    <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                                  </scg:Dictionary>
+                                </sap:WorkflowViewStateService.ViewState>
+                              </ueab:InsertSheetX>
+                              <ueab:CreatePivotTableXv2 DestinationRange="[ExcelExtractedfromSAP.sheet(&quot;Pivot1&quot;)]" sap:VirtualizedContainerService.HintSize="388,54" sap2010:WorkflowViewState.IdRef="CreatePivotTableXv2_1" LayoutRowType="Tabular" Range="[ExcelExtractedfromSAP.sheet(&quot;ZFI_FBL3N&quot;)]" TableName="Pivot1" ValuesMode="Columns">
+                                <ueab:CreatePivotTableXv2.Body>
+                                  <ActivityAction>
+                                    <Sequence DisplayName="Do" sap2010:WorkflowViewState.IdRef="Sequence_9">
+                                      <sap:WorkflowViewStateService.ViewState>
+                                        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                          <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                        </scg:Dictionary>
+                                      </sap:WorkflowViewStateService.ViewState>
+                                      <ueab:PivotTableFieldX DisplayName="Pivot Field" FieldName="GBS Notes" Function="Sum" sap:VirtualizedContainerService.HintSize="382,86" sap2010:WorkflowViewState.IdRef="PivotTableFieldX_1" Type="Row" />
+                                      <ueab:PivotTableFieldX DisplayName="Pivot Field" FieldName="Status" Function="Sum" sap:VirtualizedContainerService.HintSize="382,86" sap2010:WorkflowViewState.IdRef="PivotTableFieldX_2" Type="Row" />
+                                      <ueab:PivotTableFieldX DisplayName="Pivot Field" FieldName="Amount in local currency" Function="Sum" sap:VirtualizedContainerService.HintSize="382,86" sap2010:WorkflowViewState.IdRef="PivotTableFieldX_3" Type="Value" />
+                                    </Sequence>
+                                  </ActivityAction>
+                                </ueab:CreatePivotTableXv2.Body>
+                                <sap:WorkflowViewStateService.ViewState>
+                                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                    <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                                    <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                                  </scg:Dictionary>
+                                </sap:WorkflowViewStateService.ViewState>
+                              </ueab:CreatePivotTableXv2>
+                            </Sequence>
+                            <Sequence x:Key="Vendor" sap:VirtualizedContainerService.HintSize="450,84.66666666666667" sap2010:WorkflowViewState.IdRef="Sequence_13">
+                              <sap:WorkflowViewStateService.ViewState>
+                                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                  <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                                  <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                                </scg:Dictionary>
+                              </sap:WorkflowViewStateService.ViewState>
+                              <ueab:InsertSheetX DisplayName="Insert Sheet Pivot1" sap:VirtualizedContainerService.HintSize="388,53.333333333333336" sap2010:WorkflowViewState.IdRef="InsertSheetX_2" Name="Pivot1" Workbook="[ExcelExtractedfromSAP]">
+                                <sap:WorkflowViewStateService.ViewState>
+                                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                    <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                                    <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                                  </scg:Dictionary>
+                                </sap:WorkflowViewStateService.ViewState>
+                              </ueab:InsertSheetX>
+                              <ueab:InsertSheetX DisplayName="Insert Sheet Pivot2" sap:VirtualizedContainerService.HintSize="388,53.333333333333336" sap2010:WorkflowViewState.IdRef="InsertSheetX_3" Name="Pivot2" Workbook="[ExcelExtractedfromSAP]">
+                                <sap:WorkflowViewStateService.ViewState>
+                                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                    <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                                    <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                                  </scg:Dictionary>
+                                </sap:WorkflowViewStateService.ViewState>
+                              </ueab:InsertSheetX>
+                              <ueab:CreatePivotTableXv2 DestinationRange="[ExcelExtractedfromSAP.sheet(&quot;Pivot1&quot;)]" DisplayName="Create Pivot1" sap:VirtualizedContainerService.HintSize="388,53.333333333333336" sap2010:WorkflowViewState.IdRef="CreatePivotTableXv2_2" LayoutRowType="Tabular" Range="[ExcelExtractedfromSAP.sheet(&quot;ZFI_FBL3N&quot;)]" TableName="Pivot1" ValuesMode="Rows">
+                                <ueab:CreatePivotTableXv2.Body>
+                                  <ActivityAction>
+                                    <Sequence DisplayName="Do" sap2010:WorkflowViewState.IdRef="Sequence_11">
+                                      <sap:WorkflowViewStateService.ViewState>
+                                        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                          <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                        </scg:Dictionary>
+                                      </sap:WorkflowViewStateService.ViewState>
+                                      <ueab:PivotTableFieldX DisplayName="Pivot Field" FieldName="GBS Notes" Function="Sum" sap:VirtualizedContainerService.HintSize="382,86" sap2010:WorkflowViewState.IdRef="PivotTableFieldX_4" Type="Row" />
+                                      <ueab:PivotTableFieldX DisplayName="Pivot Field" FieldName="Status" Function="Sum" sap:VirtualizedContainerService.HintSize="382,86" sap2010:WorkflowViewState.IdRef="PivotTableFieldX_5" Type="Row" />
+                                      <ueab:PivotTableFieldX DisplayName="Pivot Field" FieldName="Amount in local currency" Function="Sum" sap:VirtualizedContainerService.HintSize="382,86" sap2010:WorkflowViewState.IdRef="PivotTableFieldX_6" Type="Value" />
+                                    </Sequence>
+                                  </ActivityAction>
+                                </ueab:CreatePivotTableXv2.Body>
+                                <sap:WorkflowViewStateService.ViewState>
+                                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                    <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                                    <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                                  </scg:Dictionary>
+                                </sap:WorkflowViewStateService.ViewState>
+                              </ueab:CreatePivotTableXv2>
+                              <ueab:CreatePivotTableXv2 DestinationRange="[ExcelExtractedfromSAP.sheet(&quot;Pivot2&quot;)]" DisplayName="Create Pivot2" sap:VirtualizedContainerService.HintSize="388,53.333333333333336" sap2010:WorkflowViewState.IdRef="CreatePivotTableXv2_3" LayoutRowType="Tabular" Range="[ExcelExtractedfromSAP.sheet(&quot;ZFI_FBL3N&quot;)]" TableName="Pivot2" ValuesMode="Rows">
+                                <ueab:CreatePivotTableXv2.Body>
+                                  <ActivityAction>
+                                    <Sequence DisplayName="Do" sap2010:WorkflowViewState.IdRef="Sequence_12">
+                                      <sap:WorkflowViewStateService.ViewState>
+                                        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                          <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                        </scg:Dictionary>
+                                      </sap:WorkflowViewStateService.ViewState>
+                                      <ueab:PivotTableFieldX DisplayName="Pivot Field" FieldName="Vendor" Function="Sum" sap:VirtualizedContainerService.HintSize="382,86.66666666666667" sap2010:WorkflowViewState.IdRef="PivotTableFieldX_7" Type="Row" />
+                                      <ueab:PivotTableFieldX DisplayName="Pivot Field" FieldName="Company Name" Function="Sum" sap:VirtualizedContainerService.HintSize="382,86.66666666666667" sap2010:WorkflowViewState.IdRef="PivotTableFieldX_8" Type="Row" />
+                                      <ueab:PivotTableFieldX DisplayName="Pivot Field" FieldName="GBS Notes" Function="Sum" sap:VirtualizedContainerService.HintSize="382,86.66666666666667" sap2010:WorkflowViewState.IdRef="PivotTableFieldX_10" Type="Row" />
+                                      <ueab:PivotTableFieldX DisplayName="Pivot Field" FieldName="Amount in local currency" Function="Sum" sap:VirtualizedContainerService.HintSize="382,86.66666666666667" sap2010:WorkflowViewState.IdRef="PivotTableFieldX_9" Type="Value" />
+                                    </Sequence>
+                                  </ActivityAction>
+                                </ueab:CreatePivotTableXv2.Body>
+                                <sap:WorkflowViewStateService.ViewState>
+                                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                    <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                                    <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                                  </scg:Dictionary>
+                                </sap:WorkflowViewStateService.ViewState>
+                              </ueab:CreatePivotTableXv2>
+                            </Sequence>
+                            <Sequence x:Key="PO" sap:VirtualizedContainerService.HintSize="450,446.6666666666667" sap2010:WorkflowViewState.IdRef="Sequence_16">
+                              <sap:WorkflowViewStateService.ViewState>
+                                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                  <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                  <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                                </scg:Dictionary>
+                              </sap:WorkflowViewStateService.ViewState>
+                              <ueab:InsertSheetX DisplayName="Insert Sheet Pivot1" sap:VirtualizedContainerService.HintSize="388,54" sap2010:WorkflowViewState.IdRef="InsertSheetX_4" Name="Pivot1" Workbook="[ExcelExtractedfromSAP]">
+                                <sap:WorkflowViewStateService.ViewState>
+                                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                    <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                                    <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                                  </scg:Dictionary>
+                                </sap:WorkflowViewStateService.ViewState>
+                              </ueab:InsertSheetX>
+                              <ueab:InsertSheetX DisplayName="Insert Sheet Pivot2" sap:VirtualizedContainerService.HintSize="388,54" sap2010:WorkflowViewState.IdRef="InsertSheetX_5" Name="Pivot2" Workbook="[ExcelExtractedfromSAP]">
+                                <sap:WorkflowViewStateService.ViewState>
+                                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                    <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                                    <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                                  </scg:Dictionary>
+                                </sap:WorkflowViewStateService.ViewState>
+                              </ueab:InsertSheetX>
+                              <ueab:CreatePivotTableXv2 DestinationRange="[ExcelExtractedfromSAP.sheet(&quot;Pivot1&quot;)]" DisplayName="Create Pivot1" sap:VirtualizedContainerService.HintSize="388,54" sap2010:WorkflowViewState.IdRef="CreatePivotTableXv2_4" LayoutRowType="Tabular" Range="[ExcelExtractedfromSAP.sheet(&quot;ZFI_FBL3N&quot;)]" TableName="Pivot1" ValuesMode="Columns">
+                                <ueab:CreatePivotTableXv2.Body>
+                                  <ActivityAction>
+                                    <Sequence DisplayName="Do" sap2010:WorkflowViewState.IdRef="Sequence_14">
+                                      <sap:WorkflowViewStateService.ViewState>
+                                        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                          <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                        </scg:Dictionary>
+                                      </sap:WorkflowViewStateService.ViewState>
+                                      <ueab:PivotTableFieldX DisplayName="Pivot Field" FieldName="GBS Notes" Function="Sum" sap:VirtualizedContainerService.HintSize="382,86.66666666666667" sap2010:WorkflowViewState.IdRef="PivotTableFieldX_11" Type="Row" />
+                                      <ueab:PivotTableFieldX DisplayName="Pivot Field" FieldName="Status" Function="Sum" sap:VirtualizedContainerService.HintSize="382,86.66666666666667" sap2010:WorkflowViewState.IdRef="PivotTableFieldX_12" Type="Row" />
+                                      <ueab:PivotTableFieldX DisplayName="Pivot Field" FieldName="Amount in local currency" Function="Sum" sap:VirtualizedContainerService.HintSize="382,86.66666666666667" sap2010:WorkflowViewState.IdRef="PivotTableFieldX_13" Type="Value" />
+                                    </Sequence>
+                                  </ActivityAction>
+                                </ueab:CreatePivotTableXv2.Body>
+                                <sap:WorkflowViewStateService.ViewState>
+                                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                    <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                                    <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                                  </scg:Dictionary>
+                                </sap:WorkflowViewStateService.ViewState>
+                              </ueab:CreatePivotTableXv2>
+                              <ueab:CreatePivotTableXv2 DestinationRange="[ExcelExtractedfromSAP.sheet(&quot;Pivot2&quot;)]" DisplayName="Create Pivot2" sap:VirtualizedContainerService.HintSize="388,54" sap2010:WorkflowViewState.IdRef="CreatePivotTableXv2_5" LayoutRowType="Tabular" Range="[ExcelExtractedfromSAP.sheet(&quot;ZFI_FBL3N&quot;)]" TableName="Pivot2" ValuesMode="Columns">
+                                <ueab:CreatePivotTableXv2.Body>
+                                  <ActivityAction>
+                                    <Sequence DisplayName="Do" sap2010:WorkflowViewState.IdRef="Sequence_15">
+                                      <sap:WorkflowViewStateService.ViewState>
+                                        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                          <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                        </scg:Dictionary>
+                                      </sap:WorkflowViewStateService.ViewState>
+                                      <ueab:PivotTableFieldX DisplayName="Pivot Field" FieldName="Vendor" Function="Sum" sap:VirtualizedContainerService.HintSize="382,86.66666666666667" sap2010:WorkflowViewState.IdRef="PivotTableFieldX_14" Type="Row" />
+                                      <ueab:PivotTableFieldX DisplayName="Pivot Field" FieldName="Company Name" Function="Sum" sap:VirtualizedContainerService.HintSize="382,86.66666666666667" sap2010:WorkflowViewState.IdRef="PivotTableFieldX_15" Type="Row" />
+                                      <ueab:PivotTableFieldX DisplayName="Pivot Field" FieldName="Purchasing Document" Function="Sum" sap:VirtualizedContainerService.HintSize="382,86.66666666666667" sap2010:WorkflowViewState.IdRef="PivotTableFieldX_18" Type="Row" />
+                                      <ueab:PivotTableFieldX DisplayName="Pivot Field" FieldName="GBS Notes" Function="Sum" sap:VirtualizedContainerService.HintSize="382,86.66666666666667" sap2010:WorkflowViewState.IdRef="PivotTableFieldX_16" Type="Row" />
+                                      <ueab:PivotTableFieldX DisplayName="Pivot Field" FieldName="Amount in local currency" Function="Sum" sap:VirtualizedContainerService.HintSize="382,86.66666666666667" sap2010:WorkflowViewState.IdRef="PivotTableFieldX_17" Type="Value" />
+                                    </Sequence>
+                                  </ActivityAction>
+                                </ueab:CreatePivotTableXv2.Body>
+                                <sap:WorkflowViewStateService.ViewState>
+                                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                    <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                                    <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                                  </scg:Dictionary>
+                                </sap:WorkflowViewStateService.ViewState>
+                              </ueab:CreatePivotTableXv2>
+                            </Sequence>
+                          </Switch>
+                          <ueab:ExcelProcessScopeX DisplayAlerts="{x:Null}" ExistingProcessAction="{x:Null}" LaunchMethod="{x:Null}" LaunchTimeout="{x:Null}" MacroSettings="{x:Null}" ProcessMode="{x:Null}" DisplayName="Excel Process Scope Tempalte Recon" FileConflictResolution="CloseWithoutSaving" sap:VirtualizedContainerService.HintSize="580,788.6666666666666" sap2010:WorkflowViewState.IdRef="ExcelProcessScopeX_2" ShowExcelWindow="False">
+                            <ueab:ExcelProcessScopeX.Body>
+                              <ActivityAction x:TypeArguments="ui:IExcelProcess">
+                                <ActivityAction.Argument>
+                                  <DelegateInArgument x:TypeArguments="ui:IExcelProcess" Name="ExcelProcessScopeTag" />
+                                </ActivityAction.Argument>
+                                <Sequence DisplayName="Do" sap:VirtualizedContainerService.HintSize="546,701.3333333333334" sap2010:WorkflowViewState.IdRef="Sequence_17">
+                                  <sap:WorkflowViewStateService.ViewState>
+                                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                      <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                    </scg:Dictionary>
+                                  </sap:WorkflowViewStateService.ViewState>
+                                  <ueab:ExcelApplicationCard Password="{x:Null}" ReadFormatting="{x:Null}" CreateNewFile="False" DisplayName="Use Excel File Template Recon" sap:VirtualizedContainerService.HintSize="484,590.6666666666666" sap2010:WorkflowViewState.IdRef="ExcelApplicationCard_2" ResizeWindow="None" WorkbookPath="\\Luxfsp01\gbsemea_subsidiaries\RPA\EMEA\02. RECON\Database\Template Recon.xlsx">
+                                    <ueab:ExcelApplicationCard.Body>
+                                      <ActivityAction x:TypeArguments="ue:IWorkbookQuickHandle">
+                                        <ActivityAction.Argument>
+                                          <DelegateInArgument x:TypeArguments="ue:IWorkbookQuickHandle" Name="ExcelTemplateRecon" />
+                                        </ActivityAction.Argument>
+                                        <Sequence DisplayName="Do" sap:VirtualizedContainerService.HintSize="450,310" sap2010:WorkflowViewState.IdRef="Sequence_8">
+                                          <Sequence.Variables>
+                                            <Variable x:TypeArguments="sd:DataTable" Name="DTRECON" />
+                                          </Sequence.Variables>
+                                          <sap:WorkflowViewStateService.ViewState>
+                                            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                            </scg:Dictionary>
+                                          </sap:WorkflowViewStateService.ViewState>
+                                          <ui:ExcelCopySheet sap2010:Annotation.AnnotationText="The Activity copies the specified sheet to the file specified in the DestinationFile property, in the sheet defined in the DestinationSheetName property. This action can be performed in the same file." DestinationFilePath="[_FolderDesktop+&quot;\&quot;+_AccountSAP+&quot;_&quot;+ _CompanycodeSAP+&quot;.XLSX&quot;]" DestinationSheetName="RECON" DisplayName="Copy Sheet RECON da RECON template a file company" sap:VirtualizedContainerService.HintSize="388,199.33333333333334" sap2010:WorkflowViewState.IdRef="ExcelCopySheet_1" SheetName="RECON">
+                                            <sap:WorkflowViewStateService.ViewState>
+                                              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                                <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+                                                <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                                                <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                                              </scg:Dictionary>
+                                            </sap:WorkflowViewStateService.ViewState>
+                                          </ui:ExcelCopySheet>
+                                        </Sequence>
+                                      </ActivityAction>
+                                    </ueab:ExcelApplicationCard.Body>
+                                  </ueab:ExcelApplicationCard>
+                                </Sequence>
+                              </ActivityAction>
+                            </ueab:ExcelProcessScopeX.Body>
+                          </ueab:ExcelProcessScopeX>
+                          <ueab:WriteCellX Cell="[ExcelExtractedfromSAP.Sheet(&quot;RECON&quot;).Cell(&quot;D2&quot;)]" DisplayName="Write Cell Company Code" sap:VirtualizedContainerService.HintSize="580,54" sap2010:WorkflowViewState.IdRef="WriteCellX_1" Value="[_CompanycodeSAP]">
+                            <sap:WorkflowViewStateService.ViewState>
+                              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                                <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                              </scg:Dictionary>
+                            </sap:WorkflowViewStateService.ViewState>
+                          </ueab:WriteCellX>
+                          <ueab:WriteCellX Cell="[ExcelExtractedfromSAP.Sheet(&quot;RECON&quot;).Cell(&quot;B2&quot;)]" DisplayName="Write Cell Company Name" sap:VirtualizedContainerService.HintSize="580,54" sap2010:WorkflowViewState.IdRef="WriteCellX_8" Value="[_CompanyNameSAP]">
+                            <sap:WorkflowViewStateService.ViewState>
+                              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                                <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                              </scg:Dictionary>
+                            </sap:WorkflowViewStateService.ViewState>
+                          </ueab:WriteCellX>
+                          <ueab:WriteCellX Cell="[ExcelExtractedfromSAP.Sheet(&quot;RECON&quot;).Cell(&quot;D3&quot;)]" DisplayName="Write Cell Account " sap:VirtualizedContainerService.HintSize="580,54" sap2010:WorkflowViewState.IdRef="WriteCellX_2" Value="[_AccountSAP]">
+                            <sap:WorkflowViewStateService.ViewState>
+                              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                                <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                              </scg:Dictionary>
+                            </sap:WorkflowViewStateService.ViewState>
+                          </ueab:WriteCellX>
+                          <ueab:WriteCellX Cell="[ExcelExtractedfromSAP.Sheet(&quot;RECON&quot;).Cell(&quot;B3&quot;)]" DisplayName="Write Cell Account Description" sap:VirtualizedContainerService.HintSize="580,54" sap2010:WorkflowViewState.IdRef="WriteCellX_7" Value="[_AccountDescriptionSAP]">
+                            <sap:WorkflowViewStateService.ViewState>
+                              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                                <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                              </scg:Dictionary>
+                            </sap:WorkflowViewStateService.ViewState>
+                          </ueab:WriteCellX>
+                          <ueab:WriteCellX Cell="[ExcelExtractedfromSAP.Sheet(&quot;RECON&quot;).Cell(&quot;B6&quot;)]" DisplayName="Write Cell Currency" sap:VirtualizedContainerService.HintSize="580,54" sap2010:WorkflowViewState.IdRef="WriteCellX_3" Value="[_CurrencySAP]">
+                            <sap:WorkflowViewStateService.ViewState>
+                              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                                <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                              </scg:Dictionary>
+                            </sap:WorkflowViewStateService.ViewState>
+                          </ueab:WriteCellX>
+                          <ueab:WriteCellX Cell="[ExcelExtractedfromSAP.Sheet(&quot;RECON&quot;).Cell(&quot;D6&quot;)]" DisplayName="Write Cell GlBalance" sap:VirtualizedContainerService.HintSize="580,54" sap2010:WorkflowViewState.IdRef="WriteCellX_4" Value="[_GLBalanceSAP]">
+                            <sap:WorkflowViewStateService.ViewState>
+                              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                                <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                              </scg:Dictionary>
+                            </sap:WorkflowViewStateService.ViewState>
+                          </ueab:WriteCellX>
+                          <ueab:WriteCellX Cell="[ExcelExtractedfromSAP.Sheet(&quot;RECON&quot;).Cell(&quot;B6&quot;)]" DisplayName="Write Cell currency" sap:VirtualizedContainerService.HintSize="580,54" sap2010:WorkflowViewState.IdRef="WriteCellX_5" Value="[_CurrencySAP]">
+                            <sap:WorkflowViewStateService.ViewState>
+                              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                                <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                              </scg:Dictionary>
+                            </sap:WorkflowViewStateService.ViewState>
+                          </ueab:WriteCellX>
+                          <ueab:WriteCellX Cell="[ExcelExtractedfromSAP.Sheet(&quot;RECON&quot;).Cell(&quot;D7&quot;)]" DisplayName="Write Cell Approver" sap:VirtualizedContainerService.HintSize="580,54" sap2010:WorkflowViewState.IdRef="WriteCellX_6" Value="[_ApproverSAP]">
+                            <sap:WorkflowViewStateService.ViewState>
+                              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                                <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                              </scg:Dictionary>
+                            </sap:WorkflowViewStateService.ViewState>
+                          </ueab:WriteCellX>
+                        </Sequence>
+                      </ActivityAction>
+                    </ueab:ExcelApplicationCard.Body>
+                  </ueab:ExcelApplicationCard>
+                </Sequence>
+              </ActivityAction>
+            </ueab:ExcelProcessScopeX.Body>
+          </ueab:ExcelProcessScopeX>
+        </Sequence>
+      </ui:CommentOut.Body>
+      <sap:WorkflowViewStateService.ViewState>
+        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+          <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+          <x:Boolean x:Key="IsPinned">False</x:Boolean>
+        </scg:Dictionary>
+      </sap:WorkflowViewStateService.ViewState>
+    </ui:CommentOut>
+    <ui:WriteCell Cell="D2" DisplayName="Write Cell CompanyCode" sap:VirtualizedContainerService.HintSize="834,116" sap2010:WorkflowViewState.IdRef="WriteCell_1" SheetName="RECON" Text="[_CompanyCodeSAP]" WorkbookPath="[_FolderDesktop+&quot;\&quot;+_AccountSAP+&quot;_&quot;+ _CompanycodeSAP+&quot;.XLSX&quot;]" />
+    <ui:WriteCell Cell="B2" DisplayName="Write Cell CompanyNameSAP" sap:VirtualizedContainerService.HintSize="834,116" sap2010:WorkflowViewState.IdRef="WriteCell_2" SheetName="RECON" Text="[_CompanyNameSAP]" WorkbookPath="[_FolderDesktop+&quot;\&quot;+_AccountSAP+&quot;_&quot;+ _CompanycodeSAP+&quot;.XLSX&quot;]" />
+    <ui:WriteCell Cell="D3" DisplayName="Write Cell account SAP" sap:VirtualizedContainerService.HintSize="834,116" sap2010:WorkflowViewState.IdRef="WriteCell_3" SheetName="RECON" Text="[_AccountSAP]" WorkbookPath="[_FolderDesktop+&quot;\&quot;+_AccountSAP+&quot;_&quot;+ _CompanycodeSAP+&quot;.XLSX&quot;]" />
+    <ui:WriteCell Cell="B3" DisplayName="Write Cell accountDescriptionSAP" sap:VirtualizedContainerService.HintSize="834,116" sap2010:WorkflowViewState.IdRef="WriteCell_4" SheetName="RECON" Text="[_AccountDescriptionSAP]" WorkbookPath="[_FolderDesktop+&quot;\&quot;+_AccountSAP+&quot;_&quot;+ _CompanycodeSAP+&quot;.XLSX&quot;]" />
+    <ui:WriteCell Cell="B6" DisplayName="Write Cell Currency SAP" sap:VirtualizedContainerService.HintSize="834,116" sap2010:WorkflowViewState.IdRef="WriteCell_5" SheetName="RECON" Text="[_CurrencySAP]" WorkbookPath="[_FolderDesktop+&quot;\&quot;+_AccountSAP+&quot;_&quot;+ _CompanycodeSAP+&quot;.XLSX&quot;]" />
+    <ui:WriteCell Cell="D6" DisplayName="Write Cell GLBalance SAP" sap:VirtualizedContainerService.HintSize="834,116" sap2010:WorkflowViewState.IdRef="WriteCell_6" SheetName="RECON" Text="[_GLBalanceSAP]" WorkbookPath="[_FolderDesktop+&quot;\&quot;+_AccountSAP+&quot;_&quot;+ _CompanycodeSAP+&quot;.XLSX&quot;]" />
+    <ui:WriteCell Cell="D7" DisplayName="Write Cell Approver SAP" sap:VirtualizedContainerService.HintSize="834,116" sap2010:WorkflowViewState.IdRef="WriteCell_7" SheetName="RECON" Text="[_ApproverSAP]" WorkbookPath="[_FolderDesktop+&quot;\&quot;+_AccountSAP+&quot;_&quot;+ _CompanycodeSAP+&quot;.XLSX&quot;]" />
+    <ui:MoveFile ContinueOnError="{x:Null}" DestinationResource="{x:Null}" PathResource="{x:Null}" sap2010:Annotation.AnnotationText="Sposta il file nella cartella Folder SAP&#xA;" Destination="[_FolderSAP]" DisplayName="Move File" sap:VirtualizedContainerService.HintSize="834,210" sap2010:WorkflowViewState.IdRef="MoveFile_1" Overwrite="True" Path="[_FolderDesktop+&quot;\&quot;+_AccountSAP+&quot;_&quot;+ _CompanycodeSAP+&quot;.XLSX&quot;]">
+      <sap:WorkflowViewStateService.ViewState>
+        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+          <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+          <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+          <x:Boolean x:Key="IsPinned">False</x:Boolean>
+        </scg:Dictionary>
+      </sap:WorkflowViewStateService.ViewState>
+    </ui:MoveFile>
+  </Sequence>
+</Activity>

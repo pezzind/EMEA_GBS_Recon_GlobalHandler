@@ -1,0 +1,12 @@
+﻿{
+  "Name": "SAP Easy Access",
+  "Type": "App",
+  "Id": "i8pjTue5h0KPexpm6vEGhQ",
+  "Reference": "ZHn8NWoga0WcHjO40JIVfQ/i8pjTue5h0KPexpm6vEGhQ",
+  "Created": "2024-10-10T13:14:04.0848586Z",
+  "Updated": "2024-10-10T13:14:04.0848586Z",
+  "CreatedBy": [
+    "UiPath.UIAutomationCore, Version=24.10.2.0, Culture=neutral, PublicKeyToken=null",
+    "UiPath.Platform, Version=24.10.3.0, Culture=neutral, PublicKeyToken=null"
+  ]
+}

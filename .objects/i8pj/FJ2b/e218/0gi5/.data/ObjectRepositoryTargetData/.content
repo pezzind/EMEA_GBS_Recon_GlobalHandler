@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-16"?>
+<ObjectRepositoryTargetData ContentHash="kbufZekpskaTGN3ZUpelzQ" xmlns="http://schemas.uipath.com/workflow/activities/uix" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <ObjectRepositoryTargetData.Data>
+    <TargetAnchorable x:Key="TargetAnchorable" CVScreenId="af1fff1c-afdf-4f58-83b6-8c3ecb645b97" CvTextArea="464, 121, 51, 13" CvTextArgument="Selections" CvType="Text" DesignTimeRectangle="30, 125, 2842, 46" DesignTimeScaleFactor="1.5" FullSelectorArgument="&lt;wnd cls='AfxWnd140' idx='4' /&gt;" FuzzySelectorArgument="&lt;wnd cls='AfxWnd140' /&gt;" Guid="4c1606ab-ee10-4e1b-ac60-b5f29dc26f26" ScopeSelectorArgument="&lt;wnd app='saplogon.exe' cls='SAP_FRONTEND_SESSION' title='G/L Account Line Item Display' /&gt;" SearchSteps="Selector, FuzzySelector, CV" Version="V4" Visibility="Interactive">
+      <imageRef attrName="InformativeScreenshot" originalValue="ec7374d7f0a5a8ab6f109c5fbdfb396a.png" xmlns="">02RSeUyaiYE2qFiYaGWfUwg</imageRef>
+    </TargetAnchorable>
+    <x:String x:Key="ActivityType">CheckState</x:String>
+  </ObjectRepositoryTargetData.Data>
+</ObjectRepositoryTargetData>

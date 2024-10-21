@@ -1,0 +1,13 @@
+﻿{
+  "Name": "Check App State 'AfxWnd140'",
+  "Type": "Element",
+  "Id": "0gi5zN92akyto63dDnY6Ww",
+  "Reference": "ZHn8NWoga0WcHjO40JIVfQ/0gi5zN92akyto63dDnY6Ww",
+  "ParentRef": "ZHn8NWoga0WcHjO40JIVfQ/e218C0XK7EyLS03JU2Gvmg",
+  "Created": "2024-10-10T13:14:04.5886943Z",
+  "Updated": "2024-10-10T13:14:04.5886943Z",
+  "CreatedBy": [
+    "UiPath.UIAutomationCore, Version=24.10.2.0, Culture=neutral, PublicKeyToken=null",
+    "UiPath.Platform, Version=24.10.3.0, Culture=neutral, PublicKeyToken=null"
+  ]
+}
